@@ -1,39 +1,36 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id" class="scroll-smooth dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rizki Surohman – Full-Stack Web Developer | Portofolio</title>
+  <title>Rizki Surohman — Cyber-Network Developer Studio</title>
   <meta name="description"
-    content="Portofolio Rizki Surohman, Mahasiswa Manajemen Informatika Politeknik Negeri Lampung & Full-Stack Web Developer dengan keahlian React, TypeScript, Node.js, Express, Laravel, MySQL, Supabase, Prisma ORM, Nuclei, dan Cisco." />
-  <meta name="theme-color" content="#000000" />
+    content="Portofolio Rizki Surohman — Full-Stack Web Developer & Security Enthusiast. Mahasiswa Teknologi Informasi Politeknik Negeri Lampung." />
+  <meta name="theme-color" content="#070b14" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
 
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Outfit', 'system-ui', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
-          colors: { neon: '#4ade80' },
-          keyframes: {
-            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-14px)' } },
-            blink: { '0%,100%': { opacity: 1 }, '50%': { opacity: 0 } },
-            pulseGlow: { '0%,100%': { opacity: .35 }, '50%': { opacity: .7 } },
-          },
-          animation: {
-            float: 'float 6s ease-in-out infinite',
-            blink: 'blink 1s step-end infinite',
-            pulseGlow: 'pulseGlow 5s ease-in-out infinite',
+          colors: {
+            midnight: '#070b14',
+            slatepanel: '#0f172a',
+            electric: '#3b82f6',
+            cyberteal: '#2dd4bf',
           },
         },
       },
@@ -41,67 +38,128 @@
   </script>
 
   <style>
+    :root {
+      color-scheme: dark;
+    }
+
     body {
-      background: #000;
+      background-color: #070b14;
+      color: #e2e8f0;
     }
 
-    .grid-bg {
-      background-image:
-        linear-gradient(rgba(74, 222, 128, .06) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(74, 222, 128, .06) 1px, transparent 1px);
-      background-size: 56px 56px;
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
-      mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+    /* Top Scroll Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 60;
+      background: linear-gradient(90deg, #3b82f6 0%, #2dd4bf 100%);
+      box-shadow: 0 0 12px rgba(45, 212, 191, 0.7);
+      transition: width 0.08s linear;
     }
 
-    .glow-text {
-      text-shadow: 0 0 24px rgba(74, 222, 128, .55);
+    /* Glass Studio Panel */
+    .studio-card {
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .card-glow {
-      transition: transform .4s ease, box-shadow .4s ease, border-color .4s ease;
+    .studio-card:hover {
+      border-color: rgba(59, 130, 246, 0.45);
+      box-shadow: 0 22px 50px -24px rgba(59, 130, 246, 0.35);
     }
 
-    .card-glow:hover {
-      transform: translateY(-8px);
-      border-color: rgba(74, 222, 128, .7);
-      box-shadow: 0 0 0 1px rgba(74, 222, 128, .25), 0 20px 60px -15px rgba(74, 222, 128, .35);
+    /* 3D Tilt & Glare Card */
+    .tilt-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
+    .tilt-glare {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+      background: radial-gradient(
+        340px circle at var(--glare-x, 50%) var(--glare-y, 50%),
+        rgba(45, 212, 191, 0.16),
+        rgba(59, 130, 246, 0.09) 42%,
+        transparent 72%
+      );
+      z-index: 2;
+    }
+
+    .tilt-card:hover .tilt-glare {
+      opacity: 1;
+    }
+
+    /* Magnetic Button */
+    .magnetic-btn {
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Active Nav Link */
+    .nav-link {
+      position: relative;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link.active {
+      color: #2dd4bf;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #3b82f6, #2dd4bf);
+    }
+
+    /* Filter Pills */
+    .filter-btn.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.22), rgba(45, 212, 191, 0.16));
+      border-color: rgba(45, 212, 191, 0.55);
+      color: #f8fafc;
+    }
+
+    .project-card.hidden-card {
+      display: none;
+    }
+
+    /* Reveal Animation */
     .reveal {
       opacity: 0;
-      transform: translateY(28px);
-      transition: opacity .8s ease, transform .8s ease;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.show {
       opacity: 1;
-      transform: none;
+      transform: translateY(0);
     }
 
-    .nav-link {
-      position: relative;
-    }
-
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -6px;
-      height: 2px;
-      width: 0;
-      background: #4ade80;
-      box-shadow: 0 0 10px #4ade80;
-      transition: width .3s ease;
-    }
-
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      width: 100%;
+    /* Toast */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
     ::selection {
-      background: rgba(74, 222, 128, .35);
+      background: rgba(59, 130, 246, 0.35);
+      color: #f8fafc;
     }
 
     ::-webkit-scrollbar {
@@ -109,492 +167,1824 @@
     }
 
     ::-webkit-scrollbar-track {
-      background: #000;
+      background: #070b14;
     }
 
     ::-webkit-scrollbar-thumb {
-      background: #14532d;
-      border-radius: 8px;
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3b82f6;
     }
   </style>
 </head>
 
-<body class="font-sans text-white bg-black antialiased overflow-x-hidden">
+<body class="font-sans antialiased bg-[#070b14] text-slate-200 overflow-x-hidden">
 
-  <!-- Ambient background -->
-  <div class="fixed inset-0 -z-10 pointer-events-none">
-    <div class="absolute inset-0 grid-bg"></div>
-    <div
-      class="absolute -top-40 -left-40 w-[520px] h-[520px] rounded-full bg-green-500/20 blur-[140px] animate-pulseGlow">
-    </div>
-    <div
-      class="absolute bottom-0 -right-40 w-[480px] h-[480px] rounded-full bg-emerald-500/15 blur-[140px] animate-pulseGlow">
-    </div>
+  <!-- Scroll Progress Bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Interactive Constellation / Network Canvas Background -->
+  <canvas id="network-canvas" class="fixed inset-0 -z-10 w-full h-full pointer-events-none" aria-hidden="true"></canvas>
+
+  <!-- Subtle Deep Glow Accents -->
+  <div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 left-1/4 w-[560px] h-[560px] rounded-full bg-blue-600/10 blur-[150px]"></div>
+    <div class="absolute bottom-0 right-1/5 w-[500px] h-[500px] rounded-full bg-teal-400/10 blur-[150px]"></div>
   </div>
 
-  <!-- NAVBAR -->
-  <header class="fixed top-4 inset-x-0 z-50 px-4">
-    <nav
-      class="max-w-5xl mx-auto flex items-center justify-between rounded-full border border-green-400/20 bg-gray-900/60 backdrop-blur-xl px-6 py-3 shadow-lg shadow-black/50"
-      aria-label="Navigasi utama">
-      <a href="#home" id="nav-logo" class="font-mono font-bold text-green-400 glow-text">&lt;RS /&gt;</a>
-      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
-        <li><a id="nav-home" href="#home" class="nav-link hover:text-green-400 transition">Home</a></li>
-        <li><a id="nav-profile" href="#profile" class="nav-link hover:text-green-400 transition">Profile</a></li>
-        <li><a id="nav-portfolio" href="#portfolio" class="nav-link hover:text-green-400 transition">Portfolio</a></li>
-        <li><a id="nav-certificates" href="#certificates" class="nav-link hover:text-green-400 transition">Certificates</a></li>
-        <li><a id="nav-contact" href="#contact" class="nav-link hover:text-green-400 transition">Contact</a></li>
+  <!-- 1. TOP MINIMALIST NAVBAR (STICKY GLASS) -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/70 bg-[#070b14]/80 backdrop-blur-xl">
+    <nav aria-label="Navigasi utama" class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Left: Brand + Online Dot -->
+      <a href="#home" class="flex items-center gap-2.5 group shrink-0">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-teal-400"></span>
+        </span>
+        <span class="font-display font-bold tracking-tight text-base text-white group-hover:text-teal-300 transition">
+          rizki<span class="text-blue-400">.</span>surohman
+        </span>
+      </a>
+
+      <!-- Center: Nav Links -->
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-400">
+        <li><a href="#about" class="nav-link hover:text-white" data-i18n="nav.about">About</a></li>
+        <li><a href="#experience" class="nav-link hover:text-white" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#projects" class="nav-link hover:text-white" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#certificates" class="nav-link hover:text-white" data-i18n="nav.certificates">Certificates</a></li>
+        <li><a href="#contact" class="nav-link hover:text-white" data-i18n="nav.contact">Contact</a></li>
       </ul>
-      <a href="#contact" id="nav-cta"
-        class="hidden md:inline-block text-xs font-semibold rounded-full border border-green-400/50 text-green-400 px-4 py-2 hover:bg-green-400 hover:text-black transition">Hire
-        Me</a>
-      <button id="menu-toggle" class="md:hidden text-green-400" aria-label="Buka menu" aria-expanded="false">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
-        </svg>
-      </button>
+
+      <!-- Right: Language Toggle + Command Palette + Download CV + Mobile Toggle -->
+      <div class="flex items-center gap-2">
+        <!-- Language Toggle (ID / EN) -->
+        <div class="inline-flex items-center rounded-xl border border-slate-700/80 bg-slate-900/70 p-0.5 font-mono text-[11px]" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="id"
+            class="lang-btn rounded-lg px-2 py-1 font-semibold transition bg-blue-500/20 text-teal-300">
+            ID
+          </button>
+          <button type="button" data-lang="en"
+            class="lang-btn rounded-lg px-2 py-1 font-semibold transition text-slate-400 hover:text-white">
+            EN
+          </button>
+        </div>
+
+        <button id="cmd-trigger" type="button" aria-label="Buka Command Palette (Ctrl+K)"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-2.5 sm:px-3 py-2 text-xs font-mono text-slate-400 hover:text-teal-300 hover:border-teal-400/50 transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+          </svg>
+          <kbd class="hidden sm:inline rounded border border-slate-700 bg-slate-800/90 px-1.5 py-0.5 text-[10px] text-slate-300">Ctrl K</kbd>
+        </button>
+
+        <a href="CV_Rizki_Surohman-.pdf" download="CV_Rizki_Surohman.pdf" target="_blank" rel="noopener noreferrer"
+          class="magnetic-btn hidden sm:inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/10 px-3.5 py-2 text-xs font-mono font-medium text-blue-300 hover:bg-blue-500 hover:text-white hover:border-blue-400">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" />
+          </svg>
+          <span data-i18n="cta.downloadCv">Download CV</span>
+        </a>
+
+        <button id="menu-toggle" aria-label="Buka menu navigasi" aria-expanded="false"
+          class="md:hidden inline-flex items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900/70 p-2 text-slate-300 hover:text-teal-300 hover:border-teal-400/40 transition">
+          <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
+      </div>
     </nav>
-    <div id="mobile-menu"
-      class="hidden md:hidden max-w-5xl mx-auto mt-2 rounded-2xl border border-green-400/20 bg-gray-900/90 backdrop-blur-xl p-4">
-      <ul class="flex flex-col gap-3 text-gray-300 font-medium">
-        <li><a href="#home" class="block py-1 hover:text-green-400">Home</a></li>
-        <li><a href="#profile" class="block py-1 hover:text-green-400">Profile</a></li>
-        <li><a href="#portfolio" class="block py-1 hover:text-green-400">Portfolio</a></li>
-        <li><a href="#certificates" class="block py-1 hover:text-green-400">Certificates</a></li>
-        <li><a href="#contact" class="block py-1 hover:text-green-400">Contact</a></li>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-[#070b14]/95 backdrop-blur-xl px-4 py-4">
+      <ul class="flex flex-col gap-1 text-sm font-medium text-slate-300">
+        <li><a href="#about" class="block rounded-lg px-3 py-2.5 hover:bg-slate-800/70 hover:text-teal-300 transition" data-i18n="nav.about">About</a></li>
+        <li><a href="#experience" class="block rounded-lg px-3 py-2.5 hover:bg-slate-800/70 hover:text-teal-300 transition" data-i18n="nav.experience">Experience</a></li>
+        <li><a href="#projects" class="block rounded-lg px-3 py-2.5 hover:bg-slate-800/70 hover:text-teal-300 transition" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#certificates" class="block rounded-lg px-3 py-2.5 hover:bg-slate-800/70 hover:text-teal-300 transition" data-i18n="nav.certificates">Certificates</a></li>
+        <li><a href="#contact" class="block rounded-lg px-3 py-2.5 hover:bg-slate-800/70 hover:text-teal-300 transition" data-i18n="nav.contact">Contact</a></li>
+        <li class="pt-2 mt-2 border-t border-slate-800">
+          <a href="CV_Rizki_Surohman-.pdf" download="CV_Rizki_Surohman.pdf" target="_blank" rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 rounded-xl border border-blue-500/40 bg-blue-500/15 px-4 py-2.5 text-xs font-mono text-blue-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" />
+            </svg>
+            <span data-i18n="cta.downloadCv">Download CV</span>
+          </a>
+        </li>
       </ul>
     </div>
   </header>
 
   <main>
-    <!-- HERO -->
-    <section id="home" class="relative min-h-screen flex items-center justify-center px-6 pt-28 pb-16">
-      <div class="max-w-4xl mx-auto text-center">
-        <div
-          class="reveal inline-flex items-center gap-2 rounded-full border border-green-400/30 bg-green-400/5 px-4 py-1.5 text-xs font-mono text-green-400 mb-8">
-          <span class="relative flex h-2 w-2"><span
-              class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span><span
-              class="relative inline-flex rounded-full h-2 w-2 bg-green-400"></span></span>
-          Open for Internship &amp; New Projects
+    <!-- 2. HERO SECTION (SPLIT-SCREEN ASIMETRIS 2 KOLOM) -->
+    <section id="home" class="relative min-h-[calc(100vh-4rem)] flex items-center py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Kolom Kiri (7 cols) -->
+        <div class="lg:col-span-7">
+          <p class="reveal font-mono text-xs sm:text-sm tracking-wider text-teal-400 mb-5">
+            // FULL-STACK DEVELOPER &amp; SECURITY ENTHUSIAST
+          </p>
+
+          <h1 class="reveal font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+            <span data-i18n="hero.title1">Membangun Aplikasi Web yang</span>
+            <span class="bg-gradient-to-r from-blue-400 via-sky-300 to-teal-300 bg-clip-text text-transparent" data-i18n="hero.title2">
+              Cepat, Terukur, dan Aman.
+            </span>
+          </h1>
+
+          <p class="reveal mt-6 text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl" data-i18n="hero.desc">
+            Halo, saya Rizki Surohman — Mahasiswa Teknologi Informasi di Politeknik Negeri Lampung dengan fokus pada
+            pengembangan web full-stack, arsitektur basis data, integrasi AI (RAG), serta asesmen keamanan aplikasi web.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="reveal mt-9 flex flex-wrap items-center gap-3.5">
+            <a href="#projects"
+              class="magnetic-btn group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_12px_32px_-10px_rgba(59,130,246,0.75)] hover:from-blue-500 hover:to-teal-500">
+              <span data-i18n="cta.exploreProjects">Eksplorasi Proyek</span>
+              <svg class="w-4 h-4 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor"
+                stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
+              </svg>
+            </a>
+
+            <a href="CV_Rizki_Surohman-.pdf" download="CV_Rizki_Surohman.pdf" target="_blank" rel="noopener noreferrer"
+              class="magnetic-btn inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/75 px-6 py-3.5 text-sm font-semibold text-slate-100 hover:border-teal-400/60 hover:text-teal-300">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v12m0 0-4-4m4 4 4-4M4 20h16" />
+              </svg>
+              <span data-i18n="cta.downloadCv">Download CV</span>
+            </a>
+
+            <div class="flex items-center gap-2">
+              <a href="https://github.com/rizkisurohman1313-cpu" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub"
+                class="magnetic-btn inline-flex h-12 w-12 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/70 text-slate-400 hover:text-white hover:border-blue-500/50">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+                </svg>
+              </a>
+              <a href="https://www.linkedin.com/in/rizki-surohman-535874380" target="_blank" rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                class="magnetic-btn inline-flex h-12 w-12 items-center justify-center rounded-xl border border-slate-800 bg-slate-900/70 text-slate-400 hover:text-teal-300 hover:border-teal-400/50">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.54h.05c.53-1 1.82-2.04 3.75-2.04 4 0 4.75 2.63 4.75 6.05V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4V9.75Z" />
+                </svg>
+              </a>
+            </div>
+          </div>
         </div>
 
-        <h1 class="reveal text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.05]">
-          Rizki Surohman
-          <span class="block mt-3 text-3xl sm:text-4xl md:text-5xl font-semibold text-green-400 glow-text">
-            Full-Stack Web Developer<span class="animate-blink">_</span>
-          </span>
-        </h1>
+        <!-- Kolom Kanan (5 cols): 3D Tilt Profile & Telemetry Card -->
+        <div class="lg:col-span-5 reveal">
+          <div class="studio-card tilt-card rounded-3xl p-6 sm:p-7">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2 pb-5 border-b border-slate-800/80">
+                <span class="inline-flex items-center gap-2 font-mono text-[11px] text-teal-300">
+                  <span class="h-2 w-2 rounded-full bg-teal-400"></span>
+                  <span data-i18n="hero.status">OPEN FOR IT INTERNSHIP</span>
+                </span>
+                <span class="font-mono text-[11px] text-slate-500">NODE // ID-LPG</span>
+              </div>
 
-        <p class="reveal mt-8 max-w-2xl mx-auto text-lg text-gray-400 leading-relaxed">
-          Mahasiswa Manajemen Informatika yang berfokus pada pengembangan web full-stack, manajemen basis data,
-          integrasi AI, dan keamanan sistem.
-        </p>
+              <div class="mt-6 flex items-center gap-4">
+                <div class="relative shrink-0">
+                  <div class="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-blue-500 to-teal-400 opacity-65 blur-[3px]"></div>
+                  <img src="Rizki Surohman_Manajemen Informatika.png" alt="Foto Profil Rizki Surohman"
+                    class="relative h-20 w-20 rounded-2xl object-cover border border-slate-900 bg-slate-900" />
+                </div>
+                <div>
+                  <h2 class="font-display text-xl font-bold text-white">Rizki Surohman</h2>
+                  <p class="font-mono text-xs text-blue-400 mt-0.5">Full-Stack Web Developer</p>
+                  <p class="text-xs text-slate-400 mt-1">Politeknik Negeri Lampung · 2024–2027</p>
+                </div>
+              </div>
 
-        <div class="reveal mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a id="hero-portfolio" href="#portfolio"
-            class="group inline-flex items-center gap-2 rounded-full bg-green-400 px-8 py-3.5 font-semibold text-black shadow-[0_0_30px_rgba(74,222,128,.4)] hover:shadow-[0_0_45px_rgba(74,222,128,.7)] transition">
-            Lihat Portfolio
-            <svg class="w-4 h-4 group-hover:translate-x-1 transition" fill="none" stroke="currentColor"
-              stroke-width="2.5" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
-          </a>
-         <a href="CV_Rizki_Surohman-.pdf" download="CV_Rizki_Surohman.pdf" class="group inline-flex items-center gap-2 rounded-full border border-green-400/30 bg-green-400/5 px-8 py-3.5 font-medium text-green-400 hover:bg-green-400/10 transition-all">
-  <svg class="w-4 h-4 group-hover:-translate-y-1 transition" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-  </svg>
-  Download CV
-</a>
-          <a id="hero-contact" href="#contact"
-            class="rounded-full border border-green-400/40 px-8 py-3.5 font-semibold text-green-400 hover:bg-green-400/10 transition">Hubungi
-            Saya</a>
+              <div class="mt-6 rounded-2xl border border-slate-800 bg-[#070b14]/85 p-4 font-mono text-xs leading-relaxed">
+                <p class="text-slate-500">$ whoami --verbose</p>
+                <div class="mt-2 space-y-1 text-slate-300">
+                  <p><span class="text-blue-400">major</span>    : Manajemen Informatika (TI)</p>
+                  <p><span class="text-blue-400">location</span> : Bandar Lampung, Indonesia</p>
+                  <p><span class="text-blue-400">focus</span>    : <span class="text-teal-300">Full-Stack · AI · Web Security</span></p>
+                </div>
+              </div>
+
+              <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+                <div class="rounded-xl border border-slate-800/90 bg-slate-900/60 py-3 px-2">
+                  <p class="font-display text-xl font-bold text-white">5<span class="text-teal-400">+</span></p>
+                  <p class="font-mono text-[10px] text-slate-400 uppercase mt-0.5" data-i18n="stats.projects">Projects</p>
+                </div>
+                <div class="rounded-xl border border-slate-800/90 bg-slate-900/60 py-3 px-2">
+                  <p class="font-display text-xl font-bold text-white">9</p>
+                  <p class="font-mono text-[10px] text-slate-400 uppercase mt-0.5" data-i18n="stats.certs">HKI &amp; Certs</p>
+                </div>
+                <div class="rounded-xl border border-slate-800/90 bg-slate-900/60 py-3 px-2">
+                  <p class="font-display text-xl font-bold text-teal-400">HKI</p>
+                  <p class="font-mono text-[10px] text-slate-400 uppercase mt-0.5">DJKI 2026</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        <a href="#profile" aria-label="Scroll ke bawah"
-          class="reveal absolute bottom-8 left-1/2 -translate-x-1/2 text-green-400/60 hover:text-green-400 animate-float">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
-          </svg>
-        </a>
       </div>
     </section>
 
-    <!-- PROFILE: ABOUT & TECH STACK -->
-    <section id="profile" class="px-6 py-24">
+    <!-- 3. ABOUT & TECH MATRIX -->
+    <section id="about" class="py-24 px-4 sm:px-6 border-t border-slate-800/60">
       <div class="max-w-6xl mx-auto">
-        <div class="reveal mb-14">
-          <p class="font-mono text-sm text-green-400 mb-2">// 01. profile</p>
-          <h2 class="text-4xl md:text-5xl font-bold">About <span class="text-green-400 glow-text">Me</span></h2>
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-teal-400 mb-2">01 // About &amp; Capabilities</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="about.heading">Tentang Saya &amp; Stack Teknologi</h2>
         </div>
 
-        <div class="grid lg:grid-cols-5 gap-8">
-          <!-- About card -->
-          <article class="reveal lg:col-span-2 rounded-2xl border border-green-400/20 bg-gray-900/60 backdrop-blur p-8 flex flex-col justify-between">
+        <div class="grid lg:grid-cols-12 gap-6">
+          <article class="reveal studio-card lg:col-span-5 rounded-2xl p-6 sm:p-7 flex flex-col justify-between">
             <div>
-              <div class="flex items-center gap-4 mb-6">
-                <img src="Rizki Surohman_Manajemen Informatika.png" alt="Profil Rizki Surohman" class="w-14 h-14 md:w-16 md:h-16 rounded-xl object-cover border border-green-400/50 shadow-[0_0_15px_rgba(74,222,128,0.2)]">
-                <div>
-                  <h3 class="text-xl font-semibold">Rizki Surohman</h3>
-                  <p class="text-sm font-mono text-green-400">Calon Magang Full-Stack Web Developer</p>
-                </div>
+              <h3 class="font-display text-xl font-semibold text-white mb-4">Engineering Mindset</h3>
+              <p class="text-sm text-slate-400 leading-relaxed" data-i18n="about.p1">
+                Saya berfokus membangun produk web end-to-end dengan arsitektur kode yang bersih, manajemen basis data
+                relasional yang kuat, serta perhatian serius pada aspek keamanan aplikasi.
+              </p>
+              <p class="mt-4 text-sm text-slate-400 leading-relaxed" data-i18n="about.p2">
+                Selain pengembangan aplikasi modern berbasis React, Node.js, dan Laravel, saya juga aktif mengeksplorasi
+                integrasi AI (RAG &amp; Prompt Engineering) serta audit kerentanan menggunakan Nuclei dan konfigurasi
+                jaringan Cisco.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono">
+              <span class="text-slate-400">Status</span>
+              <span class="text-teal-300" data-i18n="about.status">Siap Magang Bidang TI</span>
+            </div>
+          </article>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <article class="reveal studio-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3.5">
+                <h3 class="font-display text-base font-semibold text-white">Frontend</h3>
+                <span class="font-mono text-[11px] text-blue-400">01</span>
               </div>
-              <p class="text-gray-400 leading-relaxed">
-                Mahasiswa Manajemen Informatika, Jurusan Teknologi Informasi, yang fokus pada pengembangan web
-                full-stack, manajemen basis data, dan keamanan sistem. Berpengalaman membangun proyek web modern,
-                termasuk yang berbasis AI, serta melakukan audit kerentanan keamanan. Siap berkontribusi dan berkembang
-                melalui magang di bidang TI.
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">React</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">TypeScript</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Tailwind CSS</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Vite</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">JavaScript</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">HTML/CSS</span>
+              </div>
+            </article>
+
+            <article class="reveal studio-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3.5">
+                <h3 class="font-display text-base font-semibold text-white">Backend &amp; Database</h3>
+                <span class="font-mono text-[11px] text-teal-400">02</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Node.js</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Express</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Laravel</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">MySQL</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Supabase</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Prisma ORM</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">SQL Server</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">SQLite</span>
+              </div>
+            </article>
+
+            <article class="reveal studio-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3.5">
+                <h3 class="font-display text-base font-semibold text-white">Network &amp; Security</h3>
+                <span class="font-mono text-[11px] text-blue-400">03</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Nuclei</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Cisco Packet Tracer</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">VLAN &amp; Trunking</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Layer 3 Switch</span>
+              </div>
+            </article>
+
+            <article class="reveal studio-card rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3.5">
+                <h3 class="font-display text-base font-semibold text-white">Tools &amp; AI</h3>
+                <span class="font-mono text-[11px] text-teal-400">04</span>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Git/GitHub</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">AI Integration (RAG)</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Prompt Engineering</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">RESTful API</span>
+                <span class="rounded-lg border border-slate-700/80 bg-slate-900/80 px-2.5 py-1 font-mono text-xs text-slate-300">Cloudflare</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE & EDUCATION TIMELINE -->
+    <section id="experience" class="py-24 px-4 sm:px-6 border-t border-slate-800/60">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-teal-400 mb-2">02 // Education &amp; Milestones</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="exp.heading">Pendidikan &amp; Pengalaman</h2>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 border-l border-slate-800 space-y-6">
+          <article class="reveal studio-card relative rounded-2xl p-6">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-7 h-3.5 w-3.5 rounded-full border-2 border-teal-400 bg-[#070b14]"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display text-lg font-bold text-white">Politeknik Negeri Lampung</h3>
+              <span class="rounded-full border border-teal-400/30 bg-teal-400/10 px-3 py-0.5 font-mono text-xs text-teal-300">2024 – 2027</span>
+            </div>
+            <p class="font-mono text-xs text-blue-400 mb-2">Manajemen Informatika · Jurusan Teknologi Informasi</p>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="exp.polinela">
+              Mendalami pengembangan perangkat lunak full-stack, perancangan basis data relasional, jaringan komputer
+              (Cisco), serta keamanan sistem informasi.
+            </p>
+          </article>
+
+          <article class="reveal studio-card relative rounded-2xl p-6">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-7 h-3.5 w-3.5 rounded-full border-2 border-blue-400 bg-[#070b14]"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="exp.hkiTitle">Pencatatan HKI DJKI — Sistem Pengadaan &amp; Inventori</h3>
+              <span class="rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-0.5 font-mono text-xs text-blue-300">HKI DJKI · 2026</span>
+            </div>
+            <p class="font-mono text-xs text-teal-400 mb-2">Full-Stack Software Engineering</p>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="exp.hkiDesc">
+              Merancang dan mengembangkan sistem manajemen pengadaan barang &amp; inventori yang resmi tercatat pada
+              Direktorat Jenderal Kekayaan Intelektual (DJKI).
+            </p>
+          </article>
+
+          <article class="reveal studio-card relative rounded-2xl p-6">
+            <span class="absolute -left-[31px] sm:-left-[39px] top-7 h-3.5 w-3.5 rounded-full border-2 border-teal-400 bg-[#070b14]"></span>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="exp.smknTitle">Digitalisasi Sekolah — SMKN 1 Pakuan Ratu</h3>
+              <span class="rounded-full border border-slate-700 bg-slate-900 px-3 py-0.5 font-mono text-xs text-slate-300">CMS &amp; NFC Concept</span>
+            </div>
+            <p class="font-mono text-xs text-blue-400 mb-2">Web Profil CMS (Prisma ORM, RBAC) &amp; Sistem Informasi KTM Pintar</p>
+            <p class="text-sm text-slate-400 leading-relaxed" data-i18n="exp.smknDesc">
+              Membangun web profil &amp; CMS dengan kontrol akses berbasis peran (RBAC) serta menyusun draf digitalisasi
+              KTM Pintar berbasis NFC dengan metode Co-Branding E-Money.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED PROJECTS (3D TILT + INTERACTIVE FILTER + CASE STUDY MODAL) -->
+    <section id="projects" class="py-24 px-4 sm:px-6 border-t border-slate-800/60">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-teal-400 mb-2">03 // Selected Works</p>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="projects.heading">Proyek Unggulan</h2>
+            <p class="mt-2 text-sm text-slate-400 max-w-xl" data-i18n="projects.sub">
+              Klik "Case Study" pada kartu proyek untuk melihat detail arsitektur, gambar preview, dan dokumen terkait.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter kategori proyek">
+            <button type="button" data-filter="all"
+              class="filter-btn active rounded-xl border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-xs font-mono text-slate-300 hover:border-teal-400/50 hover:text-white transition">
+              All
+            </button>
+            <button type="button" data-filter="full-stack"
+              class="filter-btn rounded-xl border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-xs font-mono text-slate-300 hover:border-teal-400/50 hover:text-white transition">
+              Full-Stack
+            </button>
+            <button type="button" data-filter="ai-cloud"
+              class="filter-btn rounded-xl border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-xs font-mono text-slate-300 hover:border-teal-400/50 hover:text-white transition">
+              AI &amp; Cloud
+            </button>
+            <button type="button" data-filter="security-cms"
+              class="filter-btn rounded-xl border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-xs font-mono text-slate-300 hover:border-teal-400/50 hover:text-white transition">
+              Security &amp; CMS
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Project 1: Mayomart -->
+          <article data-categories="full-stack ai-cloud"
+            class="project-card reveal studio-card tilt-card group rounded-2xl p-5 flex flex-col">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10 flex flex-col flex-1">
+              <button type="button" data-case="mayomart"
+                class="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-800 bg-gradient-to-br from-blue-950/70 via-[#070b14] to-teal-950/50 mb-5 block text-left">
+                <img src="mayomart.png" alt="Preview Mayomart"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <span class="font-mono text-xs text-teal-300">Mayomart · AI E-Commerce</span>
+                </div>
+                <span class="absolute top-3 left-3 rounded-md border border-teal-400/40 bg-[#070b14]/85 backdrop-blur px-2.5 py-1 font-mono text-[10px] text-teal-300">
+                  AI &amp; Cloud
+                </span>
+              </button>
+
+              <h3 class="font-display text-lg font-bold text-white">Mayomart</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="proj.mayomart.desc">
+                Supermarket online dengan chatbot asisten belanja pintar (Prompt Engineering &amp; RAG), dibangun dari
+                inisialisasi hingga konfigurasi database Supabase.
               </p>
 
-              <!-- Pendidikan -->
-              <div class="mt-6 rounded-xl border border-green-400/20 bg-black/40 p-4">
-                <p class="font-mono text-xs text-green-400 mb-1">// pendidikan</p>
-                <p class="font-semibold text-white">Politeknik Negeri Lampung</p>
-                <p class="text-sm text-gray-400">Manajemen Informatika · Jurusan Teknologi Informasi</p>
-                <div class="mt-2 flex items-center justify-between text-xs font-mono text-gray-500">
-                  <span>2024 – 2027</span>
-                  <span>Bandar Lampung</span>
-                </div>
-              </div>
-            </div>
-
-            <a id="about-cv" href="CV_Rizki_Surohman-.pdf" download="CV_Rizki_Surohman.pdf"
-              class="mt-6 inline-flex items-center justify-center gap-2 rounded-xl border border-green-400/40 bg-green-400/10 px-5 py-3 text-sm font-semibold text-green-400 hover:bg-green-400 hover:text-black transition">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-              </svg>
-              Unduh CV (PDF)
-            </a>
-          </article>
-
-          <!-- Tech stack -->
-          <article class="reveal lg:col-span-3 rounded-2xl border border-green-400/20 bg-gray-900/60 backdrop-blur p-8">
-            <h3 class="text-xl font-semibold mb-1">Tech Stack &amp; Keahlian</h3>
-            <p class="text-sm text-gray-500 mb-6 font-mono">$ ls ./skills</p>
-
-            <div class="grid sm:grid-cols-2 gap-4" id="tech-grid">
-              <div class="card-glow rounded-xl border border-green-400/20 bg-black/50 p-5">
-                <p class="font-mono text-xs text-green-400 mb-3">// frontend</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">React</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">TypeScript</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Tailwind CSS</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Vite</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">JavaScript</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">HTML/CSS</span>
-                </div>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">React</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Supabase</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">RAG / AI</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Vercel</span>
               </div>
 
-              <div class="card-glow rounded-xl border border-green-400/20 bg-black/50 p-5">
-                <p class="font-mono text-xs text-green-400 mb-3">// backend &amp; database</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Node.js</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Express</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Laravel</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">MySQL</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Supabase</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Prisma ORM</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">SQL Server (SSMS)</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">SQLite</span>
+              <div class="mt-5 pt-4 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+                <div class="flex items-center gap-3.5">
+                  <a href="https://mayomart.vercel.app/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-teal-300 hover:text-white transition">Live ↗</a>
+                  <a href="https://github.com/rizkisurohman1313-cpu/Mayomart" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-blue-400 hover:text-white transition">GitHub ↗</a>
                 </div>
-              </div>
-
-              <div class="card-glow rounded-xl border border-green-400/20 bg-black/50 p-5">
-                <p class="font-mono text-xs text-green-400 mb-3">// jaringan &amp; keamanan</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Nuclei</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Cisco Packet Tracer</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">VLAN &amp; Trunking</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Layer 3 Switch</span>
-                </div>
-              </div>
-
-              <div class="card-glow rounded-xl border border-green-400/20 bg-black/50 p-5">
-                <p class="font-mono text-xs text-green-400 mb-3">// tools &amp; konsep</p>
-                <div class="flex flex-wrap gap-2">
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Git/GitHub</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Integrasi AI (RAG)</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">Prompt Engineering</span>
-                  <span class="rounded-full border border-green-400/25 bg-green-400/5 px-3 py-1 text-xs font-mono text-gray-200">RESTful API</span>
-                </div>
+                <button type="button" data-case="mayomart"
+                  class="text-slate-300 hover:text-teal-300 transition" data-i18n="cta.caseStudy">Case Study →</button>
               </div>
             </div>
           </article>
+
+          <!-- Project 2: Sistem Pengadaan & Inventori (HKI DJKI) -->
+          <article data-categories="full-stack"
+            class="project-card reveal studio-card tilt-card group rounded-2xl p-5 flex flex-col">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10 flex flex-col flex-1">
+              <button type="button" data-case="inventori"
+                class="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-800 bg-gradient-to-br from-blue-950/70 via-[#070b14] to-teal-950/50 mb-5 block text-left">
+                <img src="project-inventori.png" alt="Preview Sistem Pengadaan & Inventori"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <div class="h-10 w-10 rounded-xl border border-blue-400/40 bg-blue-500/15 flex items-center justify-center text-blue-300 mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                  </div>
+                  <span class="font-mono text-xs text-slate-300">Procurement &amp; Inventory</span>
+                </div>
+                <span class="absolute top-3 left-3 rounded-md border border-teal-400/50 bg-[#070b14]/85 backdrop-blur px-2.5 py-1 font-mono text-[10px] font-semibold text-teal-300">
+                  ✓ HKI DJKI
+                </span>
+              </button>
+
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="proj.inventori.title">Sistem Pengadaan &amp; Inventori</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="proj.inventori.desc">
+                Sistem informasi pengadaan barang dan manajemen stok inventori yang telah memperoleh pencatatan Hak
+                Kekayaan Intelektual (HKI DJKI).
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md border border-teal-400/35 bg-teal-400/10 px-2 py-0.5 font-mono text-[11px] text-teal-300">HKI DJKI</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Full-Stack</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Database</span>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-800/90 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+                <div class="flex flex-wrap items-center gap-3">
+                  <button type="button" data-pdf="Sertifikat-hki.pdf" data-pdf-title="Surat Pencatatan Ciptaan (HKI) – Sistem Pengadaan & Inventori"
+                    class="inline-flex items-center gap-1 text-teal-300 hover:text-white transition" data-i18n="cta.viewHki">
+                    Lihat Sertifikat HKI
+                  </button>
+                  <a href="https://github.com/rizkisurohman1313-cpu/sistem-pengadaan-inventori" target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 text-blue-400 hover:text-white transition">GitHub ↗</a>
+                </div>
+                <button type="button" data-case="inventori"
+                  class="text-slate-300 hover:text-teal-300 transition" data-i18n="cta.caseStudy">Case Study →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: CariMakan -->
+          <article data-categories="full-stack"
+            class="project-card reveal studio-card tilt-card group rounded-2xl p-5 flex flex-col">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10 flex flex-col flex-1">
+              <button type="button" data-case="carimakan"
+                class="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-800 bg-gradient-to-br from-slate-900 via-[#070b14] to-blue-950/60 mb-5 block text-left">
+                <img src="carimakan.png" alt="Preview CariMakan"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <span class="font-mono text-xs text-blue-300">CariMakan · Full-Stack App</span>
+                </div>
+                <span class="absolute top-3 left-3 rounded-md border border-blue-400/40 bg-[#070b14]/85 backdrop-blur px-2.5 py-1 font-mono text-[10px] text-blue-300">
+                  Full-Stack
+                </span>
+              </button>
+
+              <h3 class="font-display text-lg font-bold text-white">CariMakan</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="proj.carimakan.desc">
+                Platform pencarian makanan yang responsif, dilengkapi manajemen data pengguna, produk kuliner, serta
+                integrasi API backend Express &amp; MySQL.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Vite</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Node.js</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Express</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">MySQL</span>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs font-mono">
+                <span class="text-blue-400">REST API</span>
+                <button type="button" data-case="carimakan"
+                  class="text-slate-300 hover:text-teal-300 transition" data-i18n="cta.caseStudy">Case Study →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: Web Profil & CMS SMKN 1 Pakuan Ratu -->
+          <article data-categories="full-stack security-cms"
+            class="project-card reveal studio-card tilt-card group rounded-2xl p-5 flex flex-col">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10 flex flex-col flex-1">
+              <button type="button" data-case="smkn1"
+                class="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-800 bg-gradient-to-br from-slate-900 via-[#070b14] to-blue-950/60 mb-5 block text-left">
+                <img src="project-smkn1.png" alt="Preview Web Profil & CMS SMKN 1 Pakuan Ratu"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <div class="h-10 w-10 rounded-xl border border-teal-400/40 bg-teal-400/10 flex items-center justify-center text-teal-300 mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                      <rect x="3" y="4" width="18" height="16" rx="2" />
+                      <path stroke-linecap="round" d="M3 9h18M9 9v11" />
+                    </svg>
+                  </div>
+                  <span class="font-mono text-xs text-slate-300">SMKN 1 Pakuan Ratu</span>
+                </div>
+                <span class="absolute top-3 left-3 rounded-md border border-blue-400/40 bg-[#070b14]/85 backdrop-blur px-2.5 py-1 font-mono text-[10px] text-blue-300">
+                  CMS &amp; RBAC
+                </span>
+              </button>
+
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="proj.smkn1.title">Web Profil &amp; CMS SMKN 1 Pakuan Ratu</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="proj.smkn1.desc">
+                Portal sekolah dan CMS modern menggunakan Prisma ORM, Role-Based Access Control (RBAC), serta optimasi
+                gambar untuk kecepatan akses optimal.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Prisma ORM</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">RBAC</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Image Opt</span>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs font-mono">
+                <span class="text-teal-300">School CMS</span>
+                <button type="button" data-case="smkn1"
+                  class="text-slate-300 hover:text-teal-300 transition" data-i18n="cta.caseStudy">Case Study →</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 5: Audit Keamanan Sistem / Risk Register -->
+          <article data-categories="security-cms"
+            class="project-card reveal studio-card tilt-card group rounded-2xl p-5 flex flex-col">
+            <div class="tilt-glare"></div>
+            <div class="relative z-10 flex flex-col flex-1">
+              <button type="button" data-case="audit"
+                class="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-800 bg-gradient-to-br from-slate-900 via-[#070b14] to-teal-950/60 mb-5 block text-left">
+                <img src="audit.png" alt="Preview Audit Keamanan Sistem"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden')"
+                  class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+                  <span class="font-mono text-xs text-teal-300">Nuclei Security Audit</span>
+                </div>
+                <span class="absolute top-3 left-3 rounded-md border border-teal-400/40 bg-[#070b14]/85 backdrop-blur px-2.5 py-1 font-mono text-[10px] text-teal-300">
+                  Security Audit
+                </span>
+              </button>
+
+              <h3 class="font-display text-lg font-bold text-white" data-i18n="proj.audit.title">Audit Keamanan Sistem (Risk Register)</h3>
+              <p class="mt-2 text-sm text-slate-400 leading-relaxed flex-1" data-i18n="proj.audit.desc">
+                Asesmen kerentanan target web menggunakan Nuclei untuk identifikasi miskonfigurasi server, missing
+                security headers, serta validasi sertifikat SSL/TLS.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Nuclei</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">SSL/TLS</span>
+                <span class="rounded-md border border-slate-700/80 bg-slate-900/80 px-2 py-0.5 font-mono text-[11px] text-slate-300">Risk Register</span>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-slate-800/90 flex items-center justify-between text-xs font-mono">
+                <span class="text-teal-300">SecOps</span>
+                <button type="button" data-case="audit"
+                  class="text-slate-300 hover:text-teal-300 transition" data-i18n="cta.caseStudy">Case Study →</button>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- PORTFOLIO -->
-   <!-- PORTFOLIO -->
-    <section id="portfolio" class="px-6 py-24">
+    <!-- 6. CERTIFICATIONS SECTION (FEATURED HKI DJKI + 8 IBM SKILLSBUILD) -->
+    <section id="certificates" class="py-24 px-4 sm:px-6 border-t border-slate-800/60">
       <div class="max-w-6xl mx-auto">
-        <div class="reveal mb-14 text-center">
-          <p class="font-mono text-sm text-green-400 mb-2">// 02. portfolio</p>
-          <h2 class="text-4xl md:text-5xl font-bold">Proyek <span class="text-green-400 glow-text">Terbaru</span></h2>
-          <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Implementasi nyata dari keahlian Full-Stack Web Development, AI, dan Keamanan Sistem yang saya bangun.</p>
+        <div class="reveal mb-12">
+          <p class="font-mono text-xs uppercase tracking-widest text-teal-400 mb-2">04 // Verified Credentials</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="certs.heading">HKI &amp; Sertifikasi Kompetensi</h2>
+          <p class="mt-2 text-sm text-slate-400 max-w-2xl" data-i18n="certs.sub">
+            Klik kartu sertifikat untuk membuka pratinjau PDF (Lightbox) atau buka langsung di tab baru.
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          
-          <!-- Kartu 1: Mayomart -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] hover:-translate-y-2 backdrop-blur-sm flex flex-col">
-            <div class="h-48 w-full bg-black/50 rounded-xl mb-5 overflow-hidden border border-gray-800 group-hover:border-green-400/30 transition-colors flex items-center justify-center">
-               <img src="mayomart.png" alt="Proyek Mayomart" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-            </div>
-            <h3 class="text-xl font-bold text-white mb-1 group-hover:text-green-400 transition-colors">Mayomart</h3>
-            <p class="text-xs font-mono text-green-400 mb-2">Web App E-Commerce dengan AI</p>
-            <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">Supermarket online yang dibangun dari inisialisasi hingga konfigurasi database, dengan chatbot asisten belanja (Prompt Engineering dan RAG). Backend dan seed data dikelola di Supabase.</p>
-            <div class="flex flex-wrap gap-2 mt-auto">
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">E-Commerce</span>
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">AI &amp; RAG</span>
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">Supabase</span>
-            </div>
-          </article>
-
-          <!-- Kartu 2: CariMakan -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] hover:-translate-y-2 backdrop-blur-sm flex flex-col" style="transition-delay: 100ms;">
-            <div class="h-48 w-full bg-black/50 rounded-xl mb-5 overflow-hidden border border-gray-800 group-hover:border-green-400/30 transition-colors flex items-center justify-center">
-               <img src="carimakan.png" alt="Proyek CariMakan" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-            </div>
-            <h3 class="text-xl font-bold text-white mb-1 group-hover:text-green-400 transition-colors">Cari Makan</h3>
-            <p class="text-xs font-mono text-green-400 mb-2">Full-Stack Web App</p>
-            <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">Platform pencarian makanan yang responsif, lengkap dengan manajemen data pengguna dan produk.</p>
-            <div class="flex flex-wrap gap-2 mt-auto">
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">Vite</span>
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">Node.js</span>
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">Express</span>
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">MySQL</span>
-            </div>
-          </article>
-
-          <!-- Kartu 3: Risk Register -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] hover:-translate-y-2 backdrop-blur-sm flex flex-col" style="transition-delay: 200ms;">
-            <div class="h-48 w-full bg-black/50 rounded-xl mb-5 overflow-hidden border border-gray-800 group-hover:border-green-400/30 transition-colors flex items-center justify-center">
-               <img src="audit.png" alt="Audit Keamanan Sistem" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-            </div>
-            <h3 class="text-xl font-bold text-white mb-1 group-hover:text-green-400 transition-colors">Audit Keamanan Sistem</h3>
-            <p class="text-xs font-mono text-green-400 mb-2">Risk Register &amp; Vulnerability Assessment</p>
-            <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">Asesmen kerentanan target web menggunakan Nuclei, serta laporan miskonfigurasi server, missing security headers, dan status sertifikat SSL/TLS.</p>
-            <div class="flex flex-wrap gap-2 mt-auto">
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">Nuclei</span>
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">Security Audit</span>
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">SSL/TLS</span>
-            </div>
-          </article>
-
-          <!-- Kartu 4: Sistem Informasi KTM Pintar Berbasis NFC -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] hover:-translate-y-2 backdrop-blur-sm flex flex-col" style="transition-delay: 300ms;">
-            <div class="h-48 w-full bg-gradient-to-br from-green-500/10 via-black/70 to-emerald-900/20 rounded-xl mb-5 overflow-hidden border border-gray-800 group-hover:border-green-400/30 transition-colors flex flex-col items-center justify-center gap-3">
-              <div class="w-14 h-14 rounded-2xl border border-green-400/40 bg-green-400/10 flex items-center justify-center text-green-400">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <rect x="3" y="5" width="18" height="14" rx="2.5" />
-                  <path stroke-linecap="round" d="M7 10h4M7 14h6M16 10a2 2 0 0 1 0 4" />
+        <!-- FEATURED HKI DJKI CARD -->
+        <article
+          class="reveal studio-card rounded-2xl p-6 sm:p-7 mb-8 border border-teal-400/40 bg-gradient-to-r from-blue-950/45 via-slate-900/75 to-teal-950/40 shadow-[0_20px_60px_-28px_rgba(45,212,191,0.35)]">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="flex items-start gap-4">
+              <div class="shrink-0 h-12 w-12 rounded-2xl border border-teal-400/45 bg-teal-400/15 flex items-center justify-center text-teal-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V7l7-4z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12 1.8 1.8 3.2-3.6" />
                 </svg>
               </div>
-              <span class="font-mono text-xs text-green-400/80">NFC · Co-Branding E-Money</span>
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-teal-400/50 bg-teal-400/15 px-3 py-0.5 font-mono text-[11px] font-semibold text-teal-300">
+                    HKI DJKI
+                  </span>
+                  <span class="rounded-full border border-blue-400/35 bg-blue-500/10 px-2.5 py-0.5 font-mono text-[11px] text-blue-300">
+                    e-HakCipta · 2026
+                  </span>
+                </div>
+                <h3 class="font-display text-lg sm:text-xl font-bold text-white" data-i18n="hki.title">
+                  Surat Pencatatan Ciptaan (HKI) – Sistem Pengadaan &amp; Inventori
+                </h3>
+                <p class="mt-1 text-sm text-slate-300" data-i18n="hki.issuer">
+                  Direktorat Jenderal Kekayaan Intelektual (DJKI)
+                </p>
+              </div>
             </div>
-            <h3 class="text-xl font-bold text-white mb-1 group-hover:text-green-400 transition-colors">Sistem Informasi KTM Pintar</h3>
-            <p class="text-xs font-mono text-green-400 mb-2">Berbasis NFC · SMKN 1 Pakuan Ratu</p>
-            <p class="text-gray-400 text-sm mb-6 leading-relaxed flex-1">Menyusun draf pengembangan dan mengumpulkan data untuk digitalisasi kampus di SMKN 1 Pakuan Ratu, serta merancang konsep integrasi kartu dengan metode Co-Branding E-Money.</p>
-            <div class="flex flex-wrap gap-2 mt-auto">
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">NFC</span>
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">Co-Branding E-Money</span>
-              <span class="text-xs font-mono bg-green-400/10 text-green-400 border border-green-400/20 px-2.5 py-1 rounded-md">Digitalisasi</span>
+
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <button type="button" data-pdf="Sertifikat-hki.pdf"
+                data-pdf-title="Surat Pencatatan Ciptaan (HKI) – Sistem Pengadaan & Inventori"
+                class="magnetic-btn inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-teal-500 px-5 py-2.5 text-xs font-mono font-semibold text-white hover:from-blue-500 hover:to-teal-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12s3.75-7.5 9.75-7.5S21.75 12 21.75 12s-3.75 7.5-9.75 7.5S2.25 12 2.25 12Z" />
+                  <circle cx="12" cy="12" r="2.75" />
+                </svg>
+                <span data-i18n="cta.previewPdf">Pratinjau PDF</span>
+              </button>
+
+              <a href="Sertifikat-hki.pdf" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-xs font-mono text-slate-200 hover:border-teal-400/60 hover:text-teal-300 transition">
+                <span data-i18n="cta.openNewTab">Buka di Tab Baru</span> ↗
+              </a>
             </div>
-          </article>
+          </div>
+        </article>
 
-        </div>
-      </div>
-    </section>
-    
-    <!-- CERTIFICATES -->
-    <section id="certificates" class="px-6 py-24 relative">
-      <div class="max-w-7xl mx-auto">
-        <div class="reveal mb-14 text-center">
-          <p class="font-mono text-sm text-green-400 mb-2">// 03. certificates</p>
-          <h2 class="text-4xl md:text-5xl font-bold">Lisensi & <span class="text-green-400 glow-text">Sertifikasi</span></h2>
-          <p class="mt-4 text-gray-400 max-w-2xl mx-auto">Bukti validasi kompetensi dan pembelajaran berkelanjutan saya di bidang Teknologi Informasi, Data, dan Kecerdasan Buatan.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          
-          <!-- Sertifikat 1 -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] backdrop-blur-sm flex flex-col justify-between">
+        <!-- 8 IBM SKILLSBUILD CERTIFICATES -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <article class="reveal studio-card rounded-2xl p-5 flex flex-col justify-between h-full">
             <div>
-              <p class="text-green-400 text-xs font-mono mb-2">IBM SkillsBuild</p>
-              <h3 class="text-base font-bold text-white group-hover:text-green-400 transition-colors leading-tight">Create a Credly account</h3>
-              <p class="text-gray-400 text-xs mt-3">Diterbitkan: 28 Sep 2026</p>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-blue-400">IBM SkillsBuild</span>
+                <span class="font-mono text-[10px] text-slate-500">28 Sep 2026</span>
+              </div>
+              <h3 class="font-display text-sm font-semibold text-white leading-snug">Unleashing the Power of AI Agents</h3>
             </div>
-            <a href="Completion Certificate _ SkillsBuild credly.pdf" target="_blank" class="inline-block mt-4 text-xs text-green-400/70 hover:text-green-400 transition-colors border-b border-transparent hover:border-green-400 self-start">Lihat Sertifikat ↗</a>
+            <div class="mt-5 flex items-center justify-between gap-2 font-mono text-xs">
+              <button type="button" data-pdf="Completion Certificate _ SkillsBuild  3.pdf" data-pdf-title="Unleashing the Power of AI Agents — IBM SkillsBuild"
+                class="text-teal-300 hover:text-white transition" data-i18n="cta.previewShort">Preview</button>
+              <a href="Completion Certificate _ SkillsBuild  3.pdf" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-blue-300 transition">PDF ↗</a>
+            </div>
           </article>
 
-          <!-- Sertifikat 2 -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] backdrop-blur-sm flex flex-col justify-between" style="transition-delay: 100ms;">
+          <article class="reveal studio-card rounded-2xl p-5 flex flex-col justify-between h-full">
             <div>
-              <p class="text-green-400 text-xs font-mono mb-2">IBM SkillsBuild</p>
-              <h3 class="text-base font-bold text-white group-hover:text-green-400 transition-colors leading-tight">Getting Started with Data (Credential)</h3>
-              <p class="text-gray-400 text-xs mt-3">Diterbitkan: 28 Sep 2026</p>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-blue-400">IBM SkillsBuild</span>
+                <span class="font-mono text-[10px] text-slate-500">28 Sep 2026</span>
+              </div>
+              <h3 class="font-display text-sm font-semibold text-white leading-snug">Introduction to Tableau Desktop</h3>
             </div>
-            <a href="Completion Certificate _ SkillsBuild getting star.pdf" target="_blank" class="inline-block mt-4 text-xs text-green-400/70 hover:text-green-400 transition-colors border-b border-transparent hover:border-green-400 self-start">Lihat Sertifikat ↗</a>
+            <div class="mt-5 flex items-center justify-between gap-2 font-mono text-xs">
+              <button type="button" data-pdf="Completion Certificate _ SkillsBuild table.pdf" data-pdf-title="Introduction to Tableau Desktop — IBM SkillsBuild"
+                class="text-teal-300 hover:text-white transition" data-i18n="cta.previewShort">Preview</button>
+              <a href="Completion Certificate _ SkillsBuild table.pdf" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-blue-300 transition">PDF ↗</a>
+            </div>
           </article>
 
-          <!-- Sertifikat 3 -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] backdrop-blur-sm flex flex-col justify-between" style="transition-delay: 200ms;">
+          <article class="reveal studio-card rounded-2xl p-5 flex flex-col justify-between h-full">
             <div>
-              <p class="text-green-400 text-xs font-mono mb-2">IBM SkillsBuild</p>
-              <h3 class="text-base font-bold text-white group-hover:text-green-400 transition-colors leading-tight">Introduction to Data Concepts</h3>
-              <p class="text-gray-400 text-xs mt-3">Diterbitkan: 28 Sep 2026</p>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-blue-400">IBM SkillsBuild</span>
+                <span class="font-mono text-[10px] text-slate-500">28 Sep 2026</span>
+              </div>
+              <h3 class="font-display text-sm font-semibold text-white leading-snug">Introduction to Data Concepts</h3>
             </div>
-            <a href="Completion Certificate _ SkillsBuild introduction.pdf" target="_blank" class="inline-block mt-4 text-xs text-green-400/70 hover:text-green-400 transition-colors border-b border-transparent hover:border-green-400 self-start">Lihat Sertifikat ↗</a>
+            <div class="mt-5 flex items-center justify-between gap-2 font-mono text-xs">
+              <button type="button" data-pdf="Completion Certificate _ SkillsBuild introduction.pdf" data-pdf-title="Introduction to Data Concepts — IBM SkillsBuild"
+                class="text-teal-300 hover:text-white transition" data-i18n="cta.previewShort">Preview</button>
+              <a href="Completion Certificate _ SkillsBuild introduction.pdf" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-blue-300 transition">PDF ↗</a>
+            </div>
           </article>
 
-          <!-- Sertifikat 4 -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] backdrop-blur-sm flex flex-col justify-between" style="transition-delay: 300ms;">
+          <article class="reveal studio-card rounded-2xl p-5 flex flex-col justify-between h-full">
             <div>
-              <p class="text-green-400 text-xs font-mono mb-2">IBM SkillsBuild</p>
-              <h3 class="text-base font-bold text-white group-hover:text-green-400 transition-colors leading-tight">Introduction to Tableau Desktop</h3>
-              <p class="text-gray-400 text-xs mt-3">Diterbitkan: 28 Sep 2026</p>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-blue-400">IBM SkillsBuild</span>
+                <span class="font-mono text-[10px] text-slate-500">28 Sep 2026</span>
+              </div>
+              <h3 class="font-display text-sm font-semibold text-white leading-snug">Getting Started with Data (Credential)</h3>
             </div>
-            <a href="Completion Certificate _ SkillsBuild table.pdf" target="_blank" class="inline-block mt-4 text-xs text-green-400/70 hover:text-green-400 transition-colors border-b border-transparent hover:border-green-400 self-start">Lihat Sertifikat ↗</a>
+            <div class="mt-5 flex items-center justify-between gap-2 font-mono text-xs">
+              <button type="button" data-pdf="Completion Certificate _ SkillsBuild getting star.pdf" data-pdf-title="Getting Started with Data (Credential) — IBM SkillsBuild"
+                class="text-teal-300 hover:text-white transition" data-i18n="cta.previewShort">Preview</button>
+              <a href="Completion Certificate _ SkillsBuild getting star.pdf" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-blue-300 transition">PDF ↗</a>
+            </div>
           </article>
 
-          <!-- Sertifikat 5 -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] backdrop-blur-sm flex flex-col justify-between">
+          <article class="reveal studio-card rounded-2xl p-5 flex flex-col justify-between h-full">
             <div>
-              <p class="text-green-400 text-xs font-mono mb-2">IBM SkillsBuild</p>
-              <h3 class="text-base font-bold text-white group-hover:text-green-400 transition-colors leading-tight">Classifying Data Using IBM Granite</h3>
-              <p class="text-gray-400 text-xs mt-3">Diterbitkan: 27 Aug 2025</p>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-blue-400">IBM SkillsBuild</span>
+                <span class="font-mono text-[10px] text-slate-500">28 Sep 2026</span>
+              </div>
+              <h3 class="font-display text-sm font-semibold text-white leading-snug">Getting Started with Data (Badge)</h3>
             </div>
-            <a href="Completion Certificate _ SkillsBuild.pdf" target="_blank" class="inline-block mt-4 text-xs text-green-400/70 hover:text-green-400 transition-colors border-b border-transparent hover:border-green-400 self-start">Lihat Sertifikat ↗</a>
+            <div class="mt-5 flex items-center justify-between gap-2 font-mono text-xs">
+              <button type="button" data-pdf="IBMDesign20260928-21-56wyel.pdf" data-pdf-title="Getting Started with Data (Badge) — IBM SkillsBuild"
+                class="text-teal-300 hover:text-white transition" data-i18n="cta.previewShort">Preview</button>
+              <a href="IBMDesign20260928-21-56wyel.pdf" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-blue-300 transition">PDF ↗</a>
+            </div>
           </article>
 
-          <!-- Sertifikat 6 -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] backdrop-blur-sm flex flex-col justify-between" style="transition-delay: 100ms;">
+          <article class="reveal studio-card rounded-2xl p-5 flex flex-col justify-between h-full">
             <div>
-              <p class="text-green-400 text-xs font-mono mb-2">IBM SkillsBuild</p>
-              <h3 class="text-base font-bold text-white group-hover:text-green-400 transition-colors leading-tight">Getting Started with Data (Badge)</h3>
-              <p class="text-gray-400 text-xs mt-3">Diterbitkan: 28 Sep 2026</p>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-blue-400">IBM SkillsBuild</span>
+                <span class="font-mono text-[10px] text-slate-500">27 Aug 2025</span>
+              </div>
+              <h3 class="font-display text-sm font-semibold text-white leading-snug">Classifying Data Using IBM Granite</h3>
             </div>
-            <a href="IBMDesign20260928-21-56wyel.pdf" target="_blank" class="inline-block mt-4 text-xs text-green-400/70 hover:text-green-400 transition-colors border-b border-transparent hover:border-green-400 self-start">Lihat Sertifikat ↗</a>
+            <div class="mt-5 flex items-center justify-between gap-2 font-mono text-xs">
+              <button type="button" data-pdf="Completion Certificate _ SkillsBuild.pdf" data-pdf-title="Classifying Data Using IBM Granite — IBM SkillsBuild"
+                class="text-teal-300 hover:text-white transition" data-i18n="cta.previewShort">Preview</button>
+              <a href="Completion Certificate _ SkillsBuild.pdf" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-blue-300 transition">PDF ↗</a>
+            </div>
           </article>
 
-          <!-- Sertifikat 7 -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] backdrop-blur-sm flex flex-col justify-between" style="transition-delay: 200ms;">
+          <article class="reveal studio-card rounded-2xl p-5 flex flex-col justify-between h-full">
             <div>
-              <p class="text-green-400 text-xs font-mono mb-2">IBM SkillsBuild</p>
-              <h3 class="text-base font-bold text-white group-hover:text-green-400 transition-colors leading-tight">Summarizing Data Using IBM Granite</h3>
-              <p class="text-gray-400 text-xs mt-3">Diterbitkan: 27 Aug 2025</p>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-blue-400">IBM SkillsBuild</span>
+                <span class="font-mono text-[10px] text-slate-500">27 Aug 2025</span>
+              </div>
+              <h3 class="font-display text-sm font-semibold text-white leading-snug">Summarizing Data Using IBM Granite</h3>
             </div>
-            <a href="sertificate sub2.pdf" target="_blank" class="inline-block mt-4 text-xs text-green-400/70 hover:text-green-400 transition-colors border-b border-transparent hover:border-green-400 self-start">Lihat Sertifikat ↗</a>
+            <div class="mt-5 flex items-center justify-between gap-2 font-mono text-xs">
+              <button type="button" data-pdf="sertificate sub2.pdf" data-pdf-title="Summarizing Data Using IBM Granite — IBM SkillsBuild"
+                class="text-teal-300 hover:text-white transition" data-i18n="cta.previewShort">Preview</button>
+              <a href="sertificate sub2.pdf" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-blue-300 transition">PDF ↗</a>
+            </div>
           </article>
 
-          <!-- Sertifikat 8 -->
-          <article class="reveal group relative rounded-2xl border border-green-400/20 bg-gray-900/60 p-5 hover:border-green-400/80 transition-all duration-500 hover:shadow-[0_0_30px_rgba(74,222,128,0.2)] backdrop-blur-sm flex flex-col justify-between" style="transition-delay: 300ms;">
+          <article class="reveal studio-card rounded-2xl p-5 flex flex-col justify-between h-full">
             <div>
-              <p class="text-green-400 text-xs font-mono mb-2">IBM SkillsBuild</p>
-              <h3 class="text-base font-bold text-white group-hover:text-green-400 transition-colors leading-tight">Unleashing the Power of AI Agents</h3>
-              <p class="text-gray-400 text-xs mt-3">Diterbitkan: 28 Sep 2026</p>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="font-mono text-[11px] text-blue-400">IBM SkillsBuild</span>
+                <span class="font-mono text-[10px] text-slate-500">28 Sep 2026</span>
+              </div>
+              <h3 class="font-display text-sm font-semibold text-white leading-snug">Create a Credly Account</h3>
             </div>
-            <a href="Completion Certificate _ SkillsBuild  3.pdf" target="_blank" class="inline-block mt-4 text-xs text-green-400/70 hover:text-green-400 transition-colors border-b border-transparent hover:border-green-400 self-start">Lihat Sertifikat ↗</a>
+            <div class="mt-5 flex items-center justify-between gap-2 font-mono text-xs">
+              <button type="button" data-pdf="Completion Certificate _ SkillsBuild credly.pdf" data-pdf-title="Create a Credly Account — IBM SkillsBuild"
+                class="text-teal-300 hover:text-white transition" data-i18n="cta.previewShort">Preview</button>
+              <a href="Completion Certificate _ SkillsBuild credly.pdf" target="_blank" rel="noopener noreferrer"
+                class="text-slate-400 hover:text-blue-300 transition">PDF ↗</a>
+            </div>
           </article>
-
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER / CONTACT -->
-  <footer id="contact" class="px-6 pt-24 pb-10">
+  <!-- 7. CONTACT & FOOTER -->
+  <footer id="contact" class="pt-24 pb-12 px-4 sm:px-6 border-t border-slate-800/60">
     <div class="max-w-4xl mx-auto">
-      <div
-        class="reveal relative overflow-hidden rounded-3xl border border-green-400/30 bg-gray-900/70 backdrop-blur-xl p-10 md:p-16 text-center shadow-[0_0_80px_-20px_rgba(74,222,128,.35)]">
-        <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-72 rounded-full bg-green-400/20 blur-[100px]">
-        </div>
-        <p class="relative font-mono text-sm text-green-400 mb-3">// 04. contact</p>
-        <h2 class="relative text-4xl md:text-5xl font-bold">Let's <span class="text-green-400 glow-text">Connect</span>
-        </h2>
-        <p class="relative mt-4 text-gray-400 max-w-lg mx-auto">Punya ide, proyek, atau peluang magang? Mari
-          berkolaborasi dan wujudkan bersama. · Bandar Lampung</p>
+      <div class="reveal studio-card rounded-3xl p-8 sm:p-12 text-center">
+        <p class="font-mono text-xs uppercase tracking-widest text-teal-400 mb-3">05 // Connect</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white" data-i18n="contact.heading">Siap Berkolaborasi?</h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-400 max-w-lg mx-auto" data-i18n="contact.sub">
+          Hubungi saya untuk peluang magang IT, proyek pengembangan web, atau diskusi seputar keamanan sistem.
+        </p>
 
-        <div class="relative mt-10 flex flex-wrap items-center justify-center gap-4">
-          <a id="link-whatsapp" href="https://wa.me/6283109334083" target="_blank" rel="noopener noreferrer"
-            class="card-glow flex items-center justify-center gap-3 rounded-full border border-green-400/30 bg-black/50 px-6 py-3 font-medium hover:text-green-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M20 11.5a8.5 8.5 0 0 1-12.5 7.5L4 20l1-3.3A8.5 8.5 0 1 1 20 11.5Z" />
-            </svg>
-            WhatsApp
+        <div class="mt-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-slate-700/80 bg-[#070b14]/90 p-2">
+          <a href="mailto:rizkisurohman1313@gmail.com"
+            class="px-3 py-1.5 font-mono text-xs sm:text-sm text-slate-200 hover:text-teal-300 transition">
+            rizkisurohman1313@gmail.com
           </a>
-          <a id="link-github" href="https://github.com/rizkisurohman1313-cpu" target="_blank" rel="noopener noreferrer"
-            class="card-glow flex items-center justify-center gap-3 rounded-full border border-green-400/30 bg-black/50 px-6 py-3 font-medium hover:text-green-400">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z" />
+          <button id="copy-email-btn" type="button"
+            class="magnetic-btn inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/15 px-3.5 py-2 text-xs font-mono text-blue-300 hover:bg-blue-500 hover:text-white">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
             </svg>
+            <span data-i18n="cta.copyEmail">Copy Email</span>
+          </button>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a href="https://github.com/rizkisurohman1313-cpu" target="_blank" rel="noopener noreferrer"
+            class="magnetic-btn inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-blue-400/60 hover:text-white">
             GitHub
           </a>
-          <a id="link-email" href="mailto:rizkisurohman1313@gmail.com"
-            class="card-glow flex items-center justify-center gap-3 rounded-full border border-green-400/30 bg-black/50 px-6 py-3 font-medium hover:text-green-400">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <rect x="3" y="5" width="18" height="14" rx="2" />
-              <path d="m3 7 9 6 9-6" />
-            </svg>
+          <a href="https://www.linkedin.com/in/rizki-surohman-535874380" target="_blank" rel="noopener noreferrer"
+            class="magnetic-btn inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-teal-400/60 hover:text-teal-300">
+            LinkedIn
+          </a>
+          <a href="mailto:rizkisurohman1313@gmail.com"
+            class="magnetic-btn inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-blue-400/60 hover:text-blue-300">
             Email
           </a>
-          <a id="link-linkedin" href="https://www.linkedin.com/in/rizki-surohman-535874380" target="_blank"
-            rel="noopener noreferrer"
-            class="card-glow flex items-center justify-center gap-3 rounded-full border border-green-400/30 bg-black/50 px-6 py-3 font-medium hover:text-green-400">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path
-                d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.54h.05c.53-1 1.82-2.04 3.75-2.04 4 0 4.75 2.63 4.75 6.05V21h-4v-4.95c0-1.18-.02-2.7-1.65-2.7-1.65 0-1.9 1.29-1.9 2.62V21h-4V9.75Z" />
-            </svg>
-            LinkedIn
+          <a href="https://wa.me/6283109334083" target="_blank" rel="noopener noreferrer"
+            class="magnetic-btn inline-flex items-center gap-2 rounded-xl border border-slate-700/80 bg-slate-900/70 px-5 py-2.5 text-sm font-medium text-slate-200 hover:border-teal-400/60 hover:text-teal-300">
+            WhatsApp
           </a>
         </div>
       </div>
 
-      <p class="mt-10 text-center text-sm text-gray-600 font-mono">
-        © <span id="year"></span> Rizki Surohman · Built with <span class="text-green-400">♥</span> &amp; Tailwind CSS
-      </p>
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-slate-500">
+        <p>© <span id="year"></span> Rizki Surohman · Bandar Lampung</p>
+        <p>Cyber-Network Studio · Vanilla JS + Tailwind CSS</p>
+      </div>
     </div>
   </footer>
 
+  <!-- PROJECT CASE STUDY MODAL -->
+  <div id="case-modal" role="dialog" aria-modal="true" aria-label="Project Case Study"
+    class="fixed inset-0 z-[75] hidden items-center justify-center bg-[#04070e]/80 backdrop-blur-md p-4">
+    <div class="w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0b1120]/98 shadow-2xl">
+      <div class="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-[#0b1120]/95 backdrop-blur px-6 py-4">
+        <span id="case-badge" class="rounded-md border border-teal-400/40 bg-teal-400/10 px-2.5 py-1 font-mono text-[11px] text-teal-300"></span>
+        <button id="case-close" type="button" aria-label="Tutup modal"
+          class="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-400 hover:text-white hover:border-slate-500 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6">
+        <div class="relative aspect-video w-full rounded-xl overflow-hidden border border-slate-800 bg-gradient-to-br from-blue-950/60 via-[#070b14] to-teal-950/50 mb-6">
+          <img id="case-img" src="" alt="" class="w-full h-full object-cover" />
+          <div id="case-img-fallback" class="hidden absolute inset-0 flex items-center justify-center font-mono text-xs text-slate-400"></div>
+        </div>
+
+        <h3 id="case-title" class="font-display text-2xl font-bold text-white"></h3>
+        <p id="case-summary" class="mt-3 text-sm text-slate-300 leading-relaxed"></p>
+
+        <div class="mt-6 grid sm:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-blue-400 mb-2" data-i18n="modal.highlights">Fitur &amp; Arsitektur</p>
+            <ul id="case-highlights" class="space-y-1.5 text-xs text-slate-300"></ul>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <p class="font-mono text-[11px] uppercase tracking-wider text-teal-400 mb-2" data-i18n="modal.stack">Tech Stack</p>
+            <div id="case-tags" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div id="case-actions" class="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center gap-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF LIGHTBOX PREVIEW MODAL -->
+  <div id="pdf-lightbox" role="dialog" aria-modal="true" aria-label="PDF Preview Lightbox"
+    class="fixed inset-0 z-[80] hidden items-center justify-center bg-[#04070e]/85 backdrop-blur-md p-3 sm:p-6">
+    <div class="w-full max-w-5xl h-[88vh] flex flex-col rounded-2xl border border-slate-700/80 bg-[#0b1120] shadow-2xl overflow-hidden">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-3.5 bg-slate-950/80">
+        <div class="min-w-0">
+          <p class="font-mono text-[10px] uppercase tracking-wider text-teal-400">PDF Lightbox Preview</p>
+          <h3 id="pdf-title" class="font-display text-sm sm:text-base font-semibold text-white truncate"></h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="pdf-newtab" href="#" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-teal-400/40 bg-teal-400/10 px-3 py-1.5 font-mono text-xs text-teal-300 hover:bg-teal-400 hover:text-slate-950 transition">
+            <span data-i18n="cta.openNewTab">Buka di Tab Baru</span> ↗
+          </a>
+          <button id="pdf-close" type="button" aria-label="Tutup PDF preview"
+            class="rounded-lg border border-slate-700 bg-slate-900 p-1.5 text-slate-400 hover:text-white transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 bg-slate-950 relative">
+        <iframe id="pdf-frame" src="" title="PDF Preview" class="w-full h-full border-0"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE MODAL (Ctrl+K / Cmd+K) -->
+  <div id="cmd-palette" role="dialog" aria-modal="true" aria-label="Command Palette"
+    class="fixed inset-0 z-[70] hidden items-start justify-center bg-[#04070e]/75 backdrop-blur-md px-4 pt-[12vh]">
+    <div id="cmd-panel"
+      class="w-full max-w-xl rounded-2xl border border-slate-700/80 bg-[#0b1120]/95 shadow-[0_30px_90px_-15px_rgba(0,0,0,0.9)] overflow-hidden">
+      <div class="flex items-center gap-3 border-b border-slate-800 px-4 py-3.5">
+        <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="7" />
+          <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+        </svg>
+        <input id="cmd-input" type="text" autocomplete="off" spellcheck="false"
+          placeholder="Ketik perintah, bagian, proyek, atau sertifikat..."
+          class="w-full bg-transparent text-sm text-white placeholder-slate-500 focus:outline-none" />
+        <kbd class="rounded border border-slate-700 bg-slate-900 px-1.5 py-0.5 font-mono text-[10px] text-slate-400">ESC</kbd>
+      </div>
+      <div id="cmd-list" class="max-h-[55vh] overflow-y-auto p-2 space-y-1"></div>
+      <div class="flex items-center justify-between border-t border-slate-800 bg-slate-950/60 px-4 py-2.5 font-mono text-[11px] text-slate-500">
+        <div class="flex items-center gap-3">
+          <span><kbd class="rounded border border-slate-700 px-1 text-slate-300">↑↓</kbd> navigate</span>
+          <span><kbd class="rounded border border-slate-700 px-1 text-slate-300">↵</kbd> select</span>
+        </div>
+        <span class="text-teal-400/80">rizki.surohman // cmd</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-6 right-6 z-[90] pointer-events-none opacity-0 translate-y-2 flex items-center gap-2 rounded-xl border border-teal-400/40 bg-[#070b14]/95 backdrop-blur-xl px-4 py-2.5 text-xs font-mono text-teal-300 shadow-2xl">
+    <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7" />
+    </svg>
+    <span id="toast-text">Email copied!</span>
+  </div>
+
   <script>
-    // Tahun footer
+    // =========================================================
+    // 0. I18N DICTIONARY (ID / EN) & CASE STUDY DATA
+    // =========================================================
+    const i18n = {
+      id: {
+        'nav.about': 'About',
+        'nav.experience': 'Experience',
+        'nav.projects': 'Projects',
+        'nav.certificates': 'Certificates',
+        'nav.contact': 'Contact',
+        'cta.downloadCv': 'Download CV',
+        'cta.exploreProjects': 'Eksplorasi Proyek',
+        'cta.caseStudy': 'Case Study →',
+        'cta.viewHki': 'Lihat Sertifikat HKI',
+        'cta.previewPdf': 'Pratinjau PDF',
+        'cta.openNewTab': 'Buka di Tab Baru',
+        'cta.previewShort': 'Pratinjau',
+        'cta.copyEmail': 'Copy Email',
+        'hero.title1': 'Membangun Aplikasi Web yang',
+        'hero.title2': 'Cepat, Terukur, dan Aman.',
+        'hero.desc': 'Halo, saya Rizki Surohman — Mahasiswa Teknologi Informasi di Politeknik Negeri Lampung dengan fokus pada pengembangan web full-stack, arsitektur basis data, integrasi AI (RAG), serta asesmen keamanan aplikasi web.',
+        'hero.status': 'TERBUKA UNTUK MAGANG TI',
+        'stats.projects': 'Proyek',
+        'stats.certs': 'HKI & Sertif',
+        'about.heading': 'Tentang Saya & Stack Teknologi',
+        'about.p1': 'Saya berfokus membangun produk web end-to-end dengan arsitektur kode yang bersih, manajemen basis data relasional yang kuat, serta perhatian serius pada aspek keamanan aplikasi.',
+        'about.p2': 'Selain pengembangan aplikasi modern berbasis React, Node.js, dan Laravel, saya juga aktif mengeksplorasi integrasi AI (RAG & Prompt Engineering) serta audit kerentanan menggunakan Nuclei dan konfigurasi jaringan Cisco.',
+        'about.status': 'Siap Magang Bidang TI',
+        'exp.heading': 'Pendidikan & Pengalaman',
+        'exp.polinela': 'Mendalami pengembangan perangkat lunak full-stack, perancangan basis data relasional, jaringan komputer (Cisco), serta keamanan sistem informasi.',
+        'exp.hkiTitle': 'Pencatatan HKI DJKI — Sistem Pengadaan & Inventori',
+        'exp.hkiDesc': 'Merancang dan mengembangkan sistem manajemen pengadaan barang & inventori yang resmi tercatat pada Direktorat Jenderal Kekayaan Intelektual (DJKI).',
+        'exp.smknTitle': 'Digitalisasi Sekolah — SMKN 1 Pakuan Ratu',
+        'exp.smknDesc': 'Membangun web profil & CMS dengan kontrol akses berbasis peran (RBAC) serta menyusun draf digitalisasi KTM Pintar berbasis NFC dengan metode Co-Branding E-Money.',
+        'projects.heading': 'Proyek Unggulan',
+        'projects.sub': 'Klik "Case Study" pada kartu proyek untuk melihat detail arsitektur, gambar preview, dan dokumen terkait.',
+        'proj.mayomart.desc': 'Supermarket online dengan chatbot asisten belanja pintar (Prompt Engineering & RAG), dibangun dari inisialisasi hingga konfigurasi database Supabase.',
+        'proj.inventori.title': 'Sistem Pengadaan & Inventori',
+        'proj.inventori.desc': 'Sistem informasi pengadaan barang dan manajemen stok inventori yang telah memperoleh pencatatan Hak Kekayaan Intelektual (HKI DJKI).',
+        'proj.carimakan.desc': 'Platform pencarian makanan yang responsif, dilengkapi manajemen data pengguna, produk kuliner, serta integrasi API backend Express & MySQL.',
+        'proj.smkn1.title': 'Web Profil & CMS SMKN 1 Pakuan Ratu',
+        'proj.smkn1.desc': 'Portal sekolah dan CMS modern menggunakan Prisma ORM, Role-Based Access Control (RBAC), serta optimasi gambar untuk kecepatan akses optimal.',
+        'proj.audit.title': 'Audit Keamanan Sistem (Risk Register)',
+        'proj.audit.desc': 'Asesmen kerentanan target web menggunakan Nuclei untuk identifikasi miskonfigurasi server, missing security headers, serta validasi sertifikat SSL/TLS.',
+        'certs.heading': 'HKI & Sertifikasi Kompetensi',
+        'certs.sub': 'Klik kartu sertifikat untuk membuka pratinjau PDF (Lightbox) atau buka langsung di tab baru.',
+        'hki.title': 'Surat Pencatatan Ciptaan (HKI) – Sistem Pengadaan & Inventori',
+        'hki.issuer': 'Direktorat Jenderal Kekayaan Intelektual (DJKI)',
+        'contact.heading': 'Siap Berkolaborasi?',
+        'contact.sub': 'Hubungi saya untuk peluang magang IT, proyek pengembangan web, atau diskusi seputar keamanan sistem.',
+        'modal.highlights': 'Fitur & Arsitektur',
+        'modal.stack': 'Tech Stack',
+        'cmd.placeholder': 'Ketik perintah, bagian, proyek, atau sertifikat...',
+        'toast.copied': 'Email disalin!',
+      },
+      en: {
+        'nav.about': 'About',
+        'nav.experience': 'Experience',
+        'nav.projects': 'Projects',
+        'nav.certificates': 'Certificates',
+        'nav.contact': 'Contact',
+        'cta.downloadCv': 'Download CV',
+        'cta.exploreProjects': 'Explore Projects',
+        'cta.caseStudy': 'Case Study →',
+        'cta.viewHki': 'View HKI Certificate',
+        'cta.previewPdf': 'Preview PDF',
+        'cta.openNewTab': 'Open in New Tab',
+        'cta.previewShort': 'Preview',
+        'cta.copyEmail': 'Copy Email',
+        'hero.title1': 'Building Web Applications that are',
+        'hero.title2': 'Fast, Scalable, and Secure.',
+        'hero.desc': 'Hi, I am Rizki Surohman — an Information Technology student at Politeknik Negeri Lampung focused on full-stack web development, database architecture, AI integration (RAG), and web security assessment.',
+        'hero.status': 'OPEN FOR IT INTERNSHIP',
+        'stats.projects': 'Projects',
+        'stats.certs': 'HKI & Certs',
+        'about.heading': 'About Me & Tech Stack',
+        'about.p1': 'I focus on building end-to-end web products with clean architecture, solid relational database design, and a security-first engineering mindset.',
+        'about.p2': 'Beyond modern React, Node.js, and Laravel applications, I actively explore AI integration (RAG & Prompt Engineering), web vulnerability auditing with Nuclei, and Cisco networking.',
+        'about.status': 'Ready for IT Internship',
+        'exp.heading': 'Education & Milestones',
+        'exp.polinela': 'Studying full-stack software engineering, relational database modeling, computer networking (Cisco), and information system security.',
+        'exp.hkiTitle': 'HKI DJKI Registration — Procurement & Inventory System',
+        'exp.hkiDesc': 'Designed and built an integrated procurement and inventory management application officially registered under Indonesia’s Directorate General of Intellectual Property (DJKI).',
+        'exp.smknTitle': 'School Digitalization — SMKN 1 Pakuan Ratu',
+        'exp.smknDesc': 'Built a modern school profile & CMS with Prisma ORM and Role-Based Access Control (RBAC), alongside drafting an NFC Smart ID Card concept using Co-Branding E-Money.',
+        'projects.heading': 'Featured Projects',
+        'projects.sub': 'Click "Case Study" on any project card to view architecture highlights, preview images, and related documents.',
+        'proj.mayomart.desc': 'Online supermarket web app featuring an AI shopping assistant chatbot (Prompt Engineering & RAG), built end-to-end with Supabase backend and seed data.',
+        'proj.inventori.title': 'Procurement & Inventory System',
+        'proj.inventori.desc': 'Integrated procurement and stock inventory management platform officially registered for Intellectual Property Copyright (HKI DJKI).',
+        'proj.carimakan.desc': 'Responsive culinary discovery web app featuring user and product management powered by Express REST API and MySQL.',
+        'proj.smkn1.title': 'SMKN 1 Pakuan Ratu Web Profile & CMS',
+        'proj.smkn1.desc': 'Modern school portal and Content Management System built with Prisma ORM, Role-Based Access Control (RBAC), and image optimization.',
+        'proj.audit.title': 'System Security Audit (Risk Register)',
+        'proj.audit.desc': 'Web vulnerability assessment using Nuclei to identify server misconfigurations, missing security headers, and SSL/TLS certificate status.',
+        'certs.heading': 'Intellectual Property & Certifications',
+        'certs.sub': 'Click any credential to open the PDF Lightbox preview or launch directly in a new tab.',
+        'hki.title': 'Copyright Registration Certificate (HKI) – Procurement & Inventory System',
+        'hki.issuer': 'Directorate General of Intellectual Property (DJKI)',
+        'contact.heading': 'Ready to Collaborate?',
+        'contact.sub': 'Reach out for IT internship opportunities, web engineering projects, or security discussions.',
+        'modal.highlights': 'Highlights & Architecture',
+        'modal.stack': 'Tech Stack',
+        'cmd.placeholder': 'Type a command, section, project, or certificate...',
+        'toast.copied': 'Email copied!',
+      },
+    };
+
+    const caseStudies = {
+      mayomart: {
+        badge: 'AI & Cloud · E-Commerce',
+        img: 'mayomart.png',
+        title: { id: 'Mayomart — Web App E-Commerce dengan AI', en: 'Mayomart — AI-Powered E-Commerce Web App' },
+        summary: {
+          id: 'Supermarket online yang dibangun dari inisialisasi proyek hingga konfigurasi database Supabase. Dilengkapi asisten belanja berbasis AI (Prompt Engineering & RAG) untuk membantu rekomendasi produk secara kontekstual.',
+          en: 'An online supermarket built from project initialization through Supabase database configuration, featuring an AI shopping assistant powered by Prompt Engineering and RAG.',
+        },
+        highlights: {
+          id: [
+            'Chatbot asisten belanja menggunakan Prompt Engineering & RAG',
+            'Manajemen produk, keranjang, dan seed data berbasis Supabase',
+            'Deployment produksi cepat di Vercel dengan UI responsif',
+          ],
+          en: [
+            'Shopping assistant chatbot built with Prompt Engineering & RAG',
+            'Product catalog, cart flow, and database seeding via Supabase',
+            'Fast production deployment on Vercel with responsive UI',
+          ],
+        },
+        tags: ['React', 'Supabase', 'RAG / AI', 'Prompt Engineering', 'Vercel'],
+        live: 'https://mayomart.vercel.app/',
+        github: 'https://github.com/rizkisurohman1313-cpu/Mayomart',
+      },
+      inventori: {
+        badge: '✓ HKI DJKI · Full-Stack',
+        img: 'project-inventori.png',
+        title: { id: 'Sistem Pengadaan & Inventori (HKI DJKI)', en: 'Procurement & Inventory System (HKI DJKI)' },
+        summary: {
+          id: 'Aplikasi manajemen pengadaan barang dan pencatatan stok inventori terstruktur yang telah resmi memperoleh Surat Pencatatan Ciptaan (HKI) dari Direktorat Jenderal Kekayaan Intelektual (DJKI) tahun 2026.',
+          en: 'A structured procurement and stock inventory management application officially registered under the Directorate General of Intellectual Property (DJKI) in 2026.',
+        },
+        highlights: {
+          id: [
+            'Tercatat resmi sebagai Hak Kekayaan Intelektual (e-HakCipta DJKI)',
+            'Alur pengadaan barang, pelacakan stok, dan pelaporan terintegrasi',
+            'Struktur basis data relasional yang rapi dan mudah diaudit',
+          ],
+          en: [
+            'Officially registered Intellectual Property Copyright (e-HakCipta DJKI)',
+            'Integrated procurement workflow, stock tracking, and reporting',
+            'Clean, auditable relational database architecture',
+          ],
+        },
+        tags: ['HKI DJKI', 'Full-Stack', 'Relational DB', 'Inventory', 'Reporting'],
+        github: 'https://github.com/rizkisurohman1313-cpu/sistem-pengadaan-inventori',
+        hkiPdf: 'Sertifikat-hki.pdf',
+      },
+      carimakan: {
+        badge: 'Full-Stack · REST API',
+        img: 'carimakan.png',
+        title: { id: 'CariMakan — Full-Stack Web App', en: 'CariMakan — Full-Stack Web App' },
+        summary: {
+          id: 'Platform pencarian makanan yang cepat dan responsif dengan pemisahan frontend Vite dan backend Node.js/Express serta basis data MySQL untuk pengelolaan pengguna dan katalog kuliner.',
+          en: 'A fast, responsive food discovery platform built with a Vite frontend and Node.js/Express REST API backed by MySQL for user and culinary catalog management.',
+        },
+        highlights: {
+          id: [
+            'Frontend cepat berbasis Vite dengan pencarian responsif',
+            'RESTful API menggunakan Node.js & Express',
+            'Manajemen data pengguna dan katalog produk di MySQL',
+          ],
+          en: [
+            'Fast Vite frontend with responsive search experience',
+            'RESTful API architecture powered by Node.js & Express',
+            'User and product data management backed by MySQL',
+          ],
+        },
+        tags: ['Vite', 'Node.js', 'Express', 'MySQL', 'REST API'],
+      },
+      smkn1: {
+        badge: 'CMS & RBAC · School Portal',
+        img: 'project-smkn1.png',
+        title: { id: 'Web Profil & CMS SMKN 1 Pakuan Ratu', en: 'SMKN 1 Pakuan Ratu Web Profile & CMS' },
+        summary: {
+          id: 'Portal resmi sekolah dan Content Management System yang dirancang untuk memudahkan publikasi informasi sekolah secara aman dengan Prisma ORM, Role-Based Access Control (RBAC), dan optimasi gambar.',
+          en: 'An official school portal and Content Management System built for secure school publishing using Prisma ORM, Role-Based Access Control (RBAC), and image optimization.',
+        },
+        highlights: {
+          id: [
+            'Pemodelan database type-safe menggunakan Prisma ORM',
+            'Kontrol akses multi-peran (RBAC) untuk admin & operator konten',
+            'Optimasi aset gambar untuk waktu muat halaman yang ringan',
+          ],
+          en: [
+            'Type-safe database modeling with Prisma ORM',
+            'Role-Based Access Control (RBAC) for admins and content editors',
+            'Image optimization pipeline for fast page loads',
+          ],
+        },
+        tags: ['Prisma ORM', 'RBAC', 'CMS', 'Image Optimization', 'Full-Stack'],
+      },
+      audit: {
+        badge: 'Security Audit · SecOps',
+        img: 'audit.png',
+        title: { id: 'Audit Keamanan Sistem (Risk Register)', en: 'System Security Audit (Risk Register)' },
+        summary: {
+          id: 'Proyek asesmen kerentanan (vulnerability assessment) terhadap target aplikasi web menggunakan Nuclei, dilengkapi dokumentasi Risk Register untuk miskonfigurasi server, missing security headers, dan SSL/TLS.',
+          en: 'A web application vulnerability assessment project using Nuclei, accompanied by a structured Risk Register covering server misconfigurations, missing security headers, and SSL/TLS posture.',
+        },
+        highlights: {
+          id: [
+            'Pemindaian kerentanan otomatis berbasis template Nuclei',
+            'Analisis missing security headers & miskonfigurasi server',
+            'Evaluasi status sertifikat SSL/TLS dan rekomendasi mitigasi',
+          ],
+          en: [
+            'Automated vulnerability scanning with Nuclei templates',
+            'Missing security headers and server misconfiguration analysis',
+            'SSL/TLS certificate posture review and remediation recommendations',
+          ],
+        },
+        tags: ['Nuclei', 'Security Audit', 'SSL/TLS', 'Security Headers', 'Risk Register'],
+      },
+    };
+
+    let currentLang = localStorage.getItem('portfolio_lang') === 'en' ? 'en' : 'id';
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('portfolio_lang', lang);
+      document.documentElement.lang = lang;
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      const cmdInput = document.getElementById('cmd-input');
+      if (cmdInput) cmdInput.placeholder = dict['cmd.placeholder'];
+      const toastText = document.getElementById('toast-text');
+      if (toastText) toastText.textContent = dict['toast.copied'];
+
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.className = `lang-btn rounded-lg px-2 py-1 font-semibold transition ${
+          active ? 'bg-blue-500/20 text-teal-300' : 'text-slate-400 hover:text-white'
+        }`;
+      });
+    }
+
+    document.querySelectorAll('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    // =========================================================
+    // 1. INTERACTIVE CONSTELLATION / NETWORK CANVAS (60 FPS)
+    // =========================================================
+    (function initNetworkCanvas() {
+      const canvas = document.getElementById('network-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      const mouse = { x: null, y: null, radius: 170 };
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const targetCount = width < 768 ? 38 : 76;
+        particles = Array.from({ length: targetCount }, (_, idx) => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: (Math.random() - 0.5) * 0.42,
+          vy: (Math.random() - 0.5) * 0.42,
+          r: Math.random() * 1.8 + 1.1,
+          color: idx % 2 === 0 ? '59, 130, 246' : '45, 212, 191',
+        }));
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', () => {
+        mouse.x = null;
+        mouse.y = null;
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const dx = mouse.x - p.x;
+            const dy = mouse.y - p.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < mouse.radius && dist > 18) {
+              const force = (mouse.radius - dist) / mouse.radius;
+              p.x += (dx / dist) * force * 0.65;
+              p.y += (dy / dist) * force * 0.65;
+            }
+          }
+
+          p.x += p.vx;
+          p.y += p.vy;
+
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.color}, 0.72)`;
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (dist < 130) {
+              const alpha = (1 - dist / 130) * 0.22;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = `rgba(59, 130, 246, ${alpha})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+
+          if (mouse.x !== null && mouse.y !== null) {
+            const distMouse = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+            if (distMouse < mouse.radius) {
+              const alpha = (1 - distMouse / mouse.radius) * 0.45;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(mouse.x, mouse.y);
+              ctx.strokeStyle = `rgba(45, 212, 191, ${alpha})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      resize();
+      animate();
+    })();
+
+    // =========================================================
+    // 2. SCROLL PROGRESS BAR
+    // =========================================================
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    // =========================================================
+    // 3. 3D TILT & MAGNETIC BUTTONS (DESKTOP / FINE POINTER ONLY)
+    // =========================================================
+    const supportsFineHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (supportsFineHover) {
+      document.querySelectorAll('.tilt-card').forEach((card) => {
+        const maxTilt = 7;
+
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const px = x / rect.width;
+          const py = y / rect.height;
+
+          const rotateY = (px - 0.5) * maxTilt * 2;
+          const rotateX = (0.5 - py) * maxTilt * 2;
+
+          card.style.transform = `perspective(950px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px)`;
+          card.style.setProperty('--glare-x', `${x}px`);
+          card.style.setProperty('--glare-y', `${y}px`);
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(950px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+        });
+      });
+
+      document.querySelectorAll('.magnetic-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate(${(x * 0.16).toFixed(1)}px, ${(y * 0.2).toFixed(1)}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+          btn.style.transform = 'translate(0px, 0px)';
+        });
+      });
+    }
+
+    // =========================================================
+    // 4. PDF LIGHTBOX PREVIEW MODAL
+    // =========================================================
+    const pdfLightbox = document.getElementById('pdf-lightbox');
+    const pdfFrame = document.getElementById('pdf-frame');
+    const pdfTitle = document.getElementById('pdf-title');
+    const pdfNewTab = document.getElementById('pdf-newtab');
+    const pdfClose = document.getElementById('pdf-close');
+
+    function openPdfLightbox(url, title) {
+      pdfTitle.textContent = title || url;
+      pdfNewTab.href = url;
+      pdfFrame.src = encodeURI(url);
+      pdfLightbox.classList.remove('hidden');
+      pdfLightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePdfLightbox() {
+      pdfLightbox.classList.add('hidden');
+      pdfLightbox.classList.remove('flex');
+      pdfFrame.src = '';
+      if (caseModal.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.querySelectorAll('[data-pdf]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        openPdfLightbox(btn.dataset.pdf, btn.dataset.pdfTitle);
+      });
+    });
+
+    pdfClose.addEventListener('click', closePdfLightbox);
+    pdfLightbox.addEventListener('click', (e) => {
+      if (e.target === pdfLightbox) closePdfLightbox();
+    });
+
+    // =========================================================
+    // 5. PROJECT CASE STUDY MODAL
+    // =========================================================
+    const caseModal = document.getElementById('case-modal');
+    const caseClose = document.getElementById('case-close');
+    const caseBadge = document.getElementById('case-badge');
+    const caseImg = document.getElementById('case-img');
+    const caseImgFallback = document.getElementById('case-img-fallback');
+    const caseTitle = document.getElementById('case-title');
+    const caseSummary = document.getElementById('case-summary');
+    const caseHighlights = document.getElementById('case-highlights');
+    const caseTags = document.getElementById('case-tags');
+    const caseActions = document.getElementById('case-actions');
+
+    function openCaseStudy(id) {
+      const data = caseStudies[id];
+      if (!data) return;
+
+      caseBadge.textContent = data.badge;
+      caseTitle.textContent = data.title[currentLang];
+      caseSummary.textContent = data.summary[currentLang];
+
+      caseImg.style.display = 'block';
+      caseImgFallback.classList.add('hidden');
+      caseImgFallback.textContent = data.title[currentLang];
+      caseImg.src = data.img;
+      caseImg.alt = data.title[currentLang];
+      caseImg.onerror = () => {
+        caseImg.style.display = 'none';
+        caseImgFallback.classList.remove('hidden');
+      };
+
+      caseHighlights.innerHTML = data.highlights[currentLang]
+        .map((item) => `<li class="flex items-start gap-2"><span class="text-teal-400 mt-0.5">▹</span><span>${item}</span></li>`)
+        .join('');
+
+      caseTags.innerHTML = data.tags
+        .map((t) => `<span class="rounded-md border border-slate-700/80 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-slate-300">${t}</span>`)
+        .join('');
+
+      const actionsHtml = [];
+      if (data.live) {
+        actionsHtml.push(
+          `<a href="${data.live}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-mono font-semibold text-white hover:bg-blue-500 transition">Live Demo ↗</a>`
+        );
+      }
+      if (data.hkiPdf) {
+        const hkiLabel = i18n[currentLang]['cta.viewHki'];
+        const hkiTitle = i18n[currentLang]['hki.title'];
+        actionsHtml.push(
+          `<button type="button" id="case-hki-btn" class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-blue-600 to-teal-500 px-4 py-2 text-xs font-mono font-semibold text-white hover:from-blue-500 hover:to-teal-400 transition">${hkiLabel} ↗</button>`
+        );
+        actionsHtml.push(
+          `<a href="${data.hkiPdf}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-teal-400/40 bg-teal-400/10 px-4 py-2 text-xs font-mono text-teal-300 hover:bg-teal-400 hover:text-slate-950 transition">PDF Tab Baru ↗</a>`
+        );
+      }
+      if (data.github) {
+        actionsHtml.push(
+          `<a href="${data.github}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-mono text-slate-200 hover:border-blue-400/60 hover:text-white transition">GitHub Repository ↗</a>`
+        );
+      }
+      caseActions.innerHTML = actionsHtml.join('');
+
+      const caseHkiBtn = document.getElementById('case-hki-btn');
+      if (caseHkiBtn && data.hkiPdf) {
+        caseHkiBtn.addEventListener('click', () => {
+          openPdfLightbox(data.hkiPdf, i18n[currentLang]['hki.title']);
+        });
+      }
+
+      caseModal.classList.remove('hidden');
+      caseModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      caseModal.classList.add('hidden');
+      caseModal.classList.remove('flex');
+      if (pdfLightbox.classList.contains('hidden')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.querySelectorAll('[data-case]').forEach((btn) => {
+      btn.addEventListener('click', () => openCaseStudy(btn.dataset.case));
+    });
+
+    caseClose.addEventListener('click', closeCaseStudy);
+    caseModal.addEventListener('click', (e) => {
+      if (e.target === caseModal) closeCaseStudy();
+    });
+
+    // =========================================================
+    // 6. MOBILE MENU, SCROLL REVEAL, NAV SPY, FILTER & COPY EMAIL
+    // =========================================================
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Menu mobile
-    const toggle = document.getElementById('menu-toggle');
-    const menu = document.getElementById('mobile-menu');
-    toggle.addEventListener('click', () => {
-      const open = menu.classList.toggle('hidden') === false;
-      toggle.setAttribute('aria-expanded', open);
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuToggle.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuToggle.setAttribute('aria-expanded', String(open));
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
     });
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      menu.classList.add('hidden'); toggle.setAttribute('aria-expanded', false);
-    }));
 
-    // Animasi muncul saat scroll
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e, i) => {
-        if (e.isIntersecting) {
-          setTimeout(() => e.target.classList.add('show'), (i % 3) * 120);
-          io.unobserve(e.target);
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = ['about', 'experience', 'projects', 'certificates', 'contact']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            navLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+            });
+          }
+        });
+      },
+      { rootMargin: '-38% 0px -52% 0px' }
+    );
+    sections.forEach((sec) => spyObserver.observe(sec));
+
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        projectCards.forEach((card) => {
+          const cats = (card.dataset.categories || '').split(' ');
+          const match = filter === 'all' || cats.includes(filter);
+          card.classList.toggle('hidden-card', !match);
+          if (match) card.classList.add('show');
+        });
+      });
+    });
+
+    const copyBtn = document.getElementById('copy-email-btn');
+    const toast = document.getElementById('toast');
+    const emailAddress = 'rizkisurohman1313@gmail.com';
+    let toastTimer;
+
+    function showToast() {
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2200);
+    }
+
+    async function copyEmail() {
+      try {
+        await navigator.clipboard.writeText(emailAddress);
+      } catch {
+        const tmp = document.createElement('input');
+        tmp.value = emailAddress;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        document.body.removeChild(tmp);
+      }
+      showToast();
+    }
+
+    copyBtn.addEventListener('click', copyEmail);
+
+    // =========================================================
+    // 7. COMMAND PALETTE (CTRL+K / CMD+K)
+    // =========================================================
+    (function initCommandPalette() {
+      const palette = document.getElementById('cmd-palette');
+      const input = document.getElementById('cmd-input');
+      const list = document.getElementById('cmd-list');
+      const trigger = document.getElementById('cmd-trigger');
+
+      const commands = [
+        { group: 'Navigasi', title: 'Home', hint: '#home', keywords: 'beranda hero', run: () => scrollToSection('#home') },
+        { group: 'Navigasi', title: 'About & Tech Stack', hint: '#about', keywords: 'profil keahlian skills', run: () => scrollToSection('#about') },
+        { group: 'Navigasi', title: 'Experience & Education', hint: '#experience', keywords: 'polinela pendidikan', run: () => scrollToSection('#experience') },
+        { group: 'Navigasi', title: 'Featured Projects', hint: '#projects', keywords: 'proyek portofolio', run: () => scrollToSection('#projects') },
+        { group: 'Navigasi', title: 'HKI & Certifications', hint: '#certificates', keywords: 'sertifikat hki djki ibm', run: () => scrollToSection('#certificates') },
+        { group: 'Navigasi', title: 'Contact', hint: '#contact', keywords: 'hubungi kontak', run: () => scrollToSection('#contact') },
+
+        { group: 'Aksi Cepat', title: 'Download CV (PDF)', hint: 'CV_Rizki_Surohman-.pdf', keywords: 'resume cv unduh', run: () => window.open('CV_Rizki_Surohman-.pdf', '_blank', 'noopener') },
+        { group: 'Aksi Cepat', title: 'Switch Language (ID / EN)', hint: 'Toggle', keywords: 'bahasa english indonesia', run: () => applyLanguage(currentLang === 'id' ? 'en' : 'id') },
+        { group: 'Aksi Cepat', title: 'Copy Email Address', hint: emailAddress, keywords: 'salin email', run: () => copyEmail() },
+        { group: 'Aksi Cepat', title: 'Buka GitHub Profile', hint: 'github.com', keywords: 'repo code', run: () => window.open('https://github.com/rizkisurohman1313-cpu', '_blank', 'noopener') },
+        { group: 'Aksi Cepat', title: 'Buka LinkedIn Profile', hint: 'linkedin.com', keywords: 'linkedin', run: () => window.open('https://www.linkedin.com/in/rizki-surohman-535874380', '_blank', 'noopener') },
+        { group: 'Aksi Cepat', title: 'Chat via WhatsApp', hint: '+62 831-0933-4083', keywords: 'wa pesan', run: () => window.open('https://wa.me/6283109334083', '_blank', 'noopener') },
+
+        { group: 'Proyek & Case Study', title: 'Mayomart — Case Study', hint: 'AI & RAG', keywords: 'mayomart supabase ecommerce', run: () => openCaseStudy('mayomart') },
+        { group: 'Proyek & Case Study', title: 'Mayomart — Live Demo', hint: 'mayomart.vercel.app', keywords: 'mayomart live', run: () => window.open('https://mayomart.vercel.app/', '_blank', 'noopener') },
+        { group: 'Proyek & Case Study', title: 'Sistem Pengadaan & Inventori — Case Study', hint: 'HKI DJKI', keywords: 'inventori pengadaan hki', run: () => openCaseStudy('inventori') },
+        { group: 'Proyek & Case Study', title: 'CariMakan — Case Study', hint: 'Vite · Express', keywords: 'carimakan mysql', run: () => openCaseStudy('carimakan') },
+        { group: 'Proyek & Case Study', title: 'Web Profil & CMS SMKN 1 Pakuan Ratu — Case Study', hint: 'Prisma · RBAC', keywords: 'smkn1 cms sekolah', run: () => openCaseStudy('smkn1') },
+        { group: 'Proyek & Case Study', title: 'Audit Keamanan Sistem — Case Study', hint: 'Nuclei', keywords: 'audit security ssl', run: () => openCaseStudy('audit') },
+
+        { group: 'HKI & Sertifikat PDF', title: 'Surat Pencatatan Ciptaan (HKI DJKI 2026)', hint: 'Lightbox PDF', keywords: 'hki djki hakcipta inventori', run: () => openPdfLightbox('Sertifikat-hki.pdf', i18n[currentLang]['hki.title']) },
+        { group: 'HKI & Sertifikat PDF', title: 'Unleashing the Power of AI Agents', hint: 'Lightbox PDF', keywords: 'ibm ai agents', run: () => openPdfLightbox('Completion Certificate _ SkillsBuild  3.pdf', 'Unleashing the Power of AI Agents — IBM SkillsBuild') },
+        { group: 'HKI & Sertifikat PDF', title: 'Introduction to Tableau Desktop', hint: 'Lightbox PDF', keywords: 'ibm tableau', run: () => openPdfLightbox('Completion Certificate _ SkillsBuild table.pdf', 'Introduction to Tableau Desktop — IBM SkillsBuild') },
+        { group: 'HKI & Sertifikat PDF', title: 'Introduction to Data Concepts', hint: 'Lightbox PDF', keywords: 'ibm data concepts', run: () => openPdfLightbox('Completion Certificate _ SkillsBuild introduction.pdf', 'Introduction to Data Concepts — IBM SkillsBuild') },
+        { group: 'HKI & Sertifikat PDF', title: 'Getting Started with Data (Credential)', hint: 'Lightbox PDF', keywords: 'ibm credential', run: () => openPdfLightbox('Completion Certificate _ SkillsBuild getting star.pdf', 'Getting Started with Data (Credential) — IBM SkillsBuild') },
+        { group: 'HKI & Sertifikat PDF', title: 'Getting Started with Data (Badge)', hint: 'Lightbox PDF', keywords: 'ibm badge', run: () => openPdfLightbox('IBMDesign20260928-21-56wyel.pdf', 'Getting Started with Data (Badge) — IBM SkillsBuild') },
+        { group: 'HKI & Sertifikat PDF', title: 'Classifying Data Using IBM Granite', hint: 'Lightbox PDF', keywords: 'ibm granite classify', run: () => openPdfLightbox('Completion Certificate _ SkillsBuild.pdf', 'Classifying Data Using IBM Granite — IBM SkillsBuild') },
+        { group: 'HKI & Sertifikat PDF', title: 'Summarizing Data Using IBM Granite', hint: 'Lightbox PDF', keywords: 'ibm granite summarize', run: () => openPdfLightbox('sertificate sub2.pdf', 'Summarizing Data Using IBM Granite — IBM SkillsBuild') },
+        { group: 'HKI & Sertifikat PDF', title: 'Create a Credly Account', hint: 'Lightbox PDF', keywords: 'ibm credly', run: () => openPdfLightbox('Completion Certificate _ SkillsBuild credly.pdf', 'Create a Credly Account — IBM SkillsBuild') },
+      ];
+
+      let filtered = [...commands];
+      let activeIndex = 0;
+
+      function scrollToSection(selector) {
+        const el = document.querySelector(selector);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function openPalette() {
+        palette.classList.remove('hidden');
+        palette.classList.add('flex');
+        input.value = '';
+        activeIndex = 0;
+        render('');
+        requestAnimationFrame(() => input.focus());
+      }
+
+      function closePalette() {
+        palette.classList.add('hidden');
+        palette.classList.remove('flex');
+      }
+
+      function render(query) {
+        const q = query.trim().toLowerCase();
+        filtered = q
+          ? commands.filter((c) => `${c.group} ${c.title} ${c.hint} ${c.keywords}`.toLowerCase().includes(q))
+          : [...commands];
+
+        if (activeIndex >= filtered.length) activeIndex = 0;
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="px-4 py-8 text-center font-mono text-xs text-slate-500">Tidak ada hasil untuk "${query}"</div>`;
+          return;
+        }
+
+        let currentGroup = '';
+        let html = '';
+
+        filtered.forEach((item, idx) => {
+          if (item.group !== currentGroup) {
+            currentGroup = item.group;
+            html += `<div class="px-3 pt-2.5 pb-1 font-mono text-[10px] uppercase tracking-wider text-slate-500">${currentGroup}</div>`;
+          }
+          const isActive = idx === activeIndex;
+          html += `
+            <button type="button" data-idx="${idx}"
+              class="cmd-item w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition ${
+                isActive
+                  ? 'bg-blue-500/20 text-white border border-teal-400/40'
+                  : 'text-slate-300 border border-transparent hover:bg-slate-800/70'
+              }">
+              <span class="truncate font-medium">${item.title}</span>
+              <span class="shrink-0 font-mono text-[11px] ${isActive ? 'text-teal-300' : 'text-slate-500'}">${item.hint}</span>
+            </button>`;
+        });
+
+        list.innerHTML = html;
+
+        list.querySelectorAll('.cmd-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = filtered[Number(btn.dataset.idx)];
+            closePalette();
+            if (item) item.run();
+          });
+          btn.addEventListener('mouseenter', () => {
+            activeIndex = Number(btn.dataset.idx);
+            updateActiveHighlight();
+          });
+        });
+      }
+
+      function updateActiveHighlight() {
+        list.querySelectorAll('.cmd-item').forEach((btn) => {
+          const isActive = Number(btn.dataset.idx) === activeIndex;
+          btn.className = `cmd-item w-full flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition ${
+            isActive
+              ? 'bg-blue-500/20 text-white border border-teal-400/40'
+              : 'text-slate-300 border border-transparent hover:bg-slate-800/70'
+          }`;
+          const hintEl = btn.querySelector('span:last-child');
+          if (hintEl) {
+            hintEl.className = `shrink-0 font-mono text-[11px] ${isActive ? 'text-teal-300' : 'text-slate-500'}`;
+          }
+        });
+        const activeBtn = list.querySelector(`.cmd-item[data-idx="${activeIndex}"]`);
+        if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest' });
+      }
+
+      trigger.addEventListener('click', openPalette);
+
+      palette.addEventListener('click', (e) => {
+        if (e.target === palette) closePalette();
+      });
+
+      input.addEventListener('input', (e) => {
+        activeIndex = 0;
+        render(e.target.value);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          if (palette.classList.contains('hidden')) openPalette();
+          else closePalette();
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          if (!pdfLightbox.classList.contains('hidden')) {
+            e.preventDefault();
+            closePdfLightbox();
+            return;
+          }
+          if (!caseModal.classList.contains('hidden')) {
+            e.preventDefault();
+            closeCaseStudy();
+            return;
+          }
+          if (!palette.classList.contains('hidden')) {
+            e.preventDefault();
+            closePalette();
+            return;
+          }
+        }
+
+        if (palette.classList.contains('hidden')) return;
+
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (filtered.length > 0) {
+            activeIndex = (activeIndex + 1) % filtered.length;
+            updateActiveHighlight();
+          }
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (filtered.length > 0) {
+            activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
+            updateActiveHighlight();
+          }
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          const item = filtered[activeIndex];
+          closePalette();
+          if (item) item.run();
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    })();
 
-    // Highlight nav aktif
-    const links = document.querySelectorAll('.nav-link');
-    const sections = ['home', 'profile', 'portfolio', 'certificates', 'contact'].map(id => document.getElementById(id));
-    const spy = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
-        }
-      });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    sections.forEach(s => spy.observe(s));
+    // Initialize saved language
+    applyLanguage(currentLang);
   </script>
 </body>
 
